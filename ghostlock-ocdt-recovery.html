@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>OPPO Pad 4 Pro / OnePlus Pad 2 Pro에서 OnePlus Pad 3 변환 후 OCDT 복구</title>
+  <meta name="description" content="GhostLock으로 임시 root를 얻고 잘못된 OCDT를 교체하는 한국어 복구 가이드다.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="문서 이동">
+      <a class="brand" href="index.html" aria-label="메인으로 이동">
+        <span class="brand-mark">GL</span>
+        <span>OCDT 복구 노트</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#ghostlock">GhostLock</a>
+          <a href="#ocdt">OCDT 교체</a>
+          <a href="#check">확인</a>
+        </div>
+        <label class="language-picker">
+          <span>언어</span>
+          <select aria-label="언어 선택">
+            <option selected>한국어</option>
+            <option disabled>영어 준비 중</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">OnePlus Pad 3 변환 후 복구</p>
+        <h1>잘못된 OCDT를 GhostLock으로 교체하는 방법</h1>
+        <p class="lead">
+          OPPO Pad 4 Pro 또는 OnePlus Pad 2 Pro를 OnePlus Pad 3 펌웨어로 변환한 뒤
+          펜 인식이나 부트로더 접근 문제가 생겼을 때, 잠긴 부트로더 상태에서 OCDT를 다시 쓰는 절차다.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#prepare">준비부터 시작</a>
+          <a class="secondary-link" href="https://github.com/miner7222/ghostlock-oneplus/releases/download/20260723/ghostlock">GhostLock 다운로드</a>
+        </div>
+      </div>
+      <aside class="scope-panel" aria-label="적용 범위">
+        <h2>검증 환경</h2>
+        <dl>
+          <div>
+            <dt>기기</dt>
+            <dd>OnePlus Pad 3</dd>
+          </div>
+          <div>
+            <dt>펌웨어</dt>
+            <dd>OxygenOS 16.0.9.400</dd>
+          </div>
+          <div>
+            <dt>부트로더</dt>
+            <dd>잠김</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="notice danger" aria-labelledby="read-first">
+      <div>
+        <p class="eyebrow">먼저 읽기</p>
+        <h2 id="read-first">이 작업은 복구용이다</h2>
+      </div>
+      <p>
+        부트로더 언락이 가능하다면 이 방법보다 부트로더를 언락한 뒤 fastboot에서 OCDT를 플래싱하는 쪽이
+        실패했을 때 복구하기 쉽다. 이 글은 부트로더 접근이 막혔거나 부트로더 언락이 불가능한 상태를
+        전제로 한다.
+      </p>
+    </section>
+
+    <section class="content-grid">
+      <aside class="toc" aria-label="목차">
+        <p>순서</p>
+        <a href="#cases">적용 대상</a>
+        <a href="#prepare">준비</a>
+        <a href="#ghostlock">GhostLock 실행</a>
+        <a href="#backup">OCDT 백업</a>
+        <a href="#ocdt">OCDT 수정과 쓰기</a>
+        <a href="#check">재부팅 후 확인</a>
+      </aside>
+
+      <article class="article">
+        <section id="cases" class="section">
+          <p class="step-label">01 / 적용 대상</p>
+          <h2>어떤 경우에 필요한가</h2>
+          <p>
+            이 절차는 GhostLock(CVE-2026-43499) 취약점으로 재부팅하면 사라지는 임시 root, 즉 탈옥 상태를 만든 뒤
+            잘못된 OCDT를 교체하는 방식이다. 아래 두 상황에 해당하지 않는다면 진행하지 않는 편이 안전하다.
+          </p>
+          <div class="case-list">
+            <div id="case-a" class="case-card">
+              <strong>A</strong>
+              <p>펌웨어 변환 후 OCDT를 변환하지 않아 펜 인식이 되지 않는 경우</p>
+            </div>
+            <div id="case-b" class="case-card">
+              <strong>B</strong>
+              <p>OCDT도 변환해 펜 인식은 되지만 부트로더 접근이 되지 않는 경우</p>
+            </div>
+          </div>
+          <p>
+            B의 경우에는 이전에 본인이 백업해 둔 원래 OCDT가 필요하다. 백업이 없다면 부트로더 접근 불가 문제를
+            이 방식으로 되돌릴 수 없다. 인터넷에 올라온 다른 사람의 OCDT를 그대로 쓰는 것은 의미가 없다.
+          </p>
+          <div class="callout">
+            <strong>테스트 기준</strong>
+            <p>
+              이 글의 GhostLock 실행은 OxygenOS 16.0.9.400에서 확인했다. 더 높은 버전에서 같은 취약점이
+              계속 동작한다고 보장할 수 없다.
+            </p>
+          </div>
+        </section>
+
+        <section id="prepare" class="section">
+          <p class="step-label">02 / 준비</p>
+          <h2>KernelSU 앱과 ADB 준비</h2>
+          <p>
+            기기에는 KernelSU APK를 먼저 설치한다. GhostLock 실행이 끝날 때 <code>waiting for su...</code>에서 멈춰 있으면
+            KernelSU 앱에서 Shell에 root 권한을 부여해야 한다.
+          </p>
+          <div class="link-strip">
+            <a href="https://github.com/tiann/KernelSU/releases/download/v3.2.5/KernelSU_v3.2.5_32525-release.apk">KernelSU APK 다운로드</a>
+            <a href="https://github.com/miner7222/ghostlock-oneplus/releases/download/20260723/ghostlock">GhostLock 다운로드</a>
+          </div>
+
+          <h3>Windows에 Platform Tools 설치</h3>
+          <p>Windows 터미널 또는 명령 프롬프트를 관리자 권한으로 열고 실행한다.</p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>명령어</span>
+              <button class="copy-button" type="button">복사</button>
+            </div>
+            <pre><code>winget install --id Google.PlatformTools</code></pre>
+          </div>
+          <p>설치가 끝나면 터미널 창을 완전히 닫았다가 다시 연다. 그래야 새 PATH가 반영된다.</p>
+          <div class="terminal-window" aria-label="Platform Tools 설치 완료 예시">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>관리자: Windows 터미널</span>
+              <span class="readonly-label">읽기 전용</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">PS C:\Users\JSP&gt;</span> winget install --id Google.PlatformTools
+찾음 Google Platform Tools [Google.PlatformTools]
+패키지를 설치하는 중...
+설치 완료</code></pre>
+          </div>
+          <p>이제 새 터미널 창에서 <code>adb</code>와 <code>fastboot</code> 명령을 사용할 수 있다.</p>
+        </section>
+
+        <section id="ghostlock" class="section">
+          <p class="step-label">03 / GhostLock</p>
+          <h2>GhostLock 바이너리 다운로드 후 실행</h2>
+          <p>
+            GhostLock 다운로드 버튼으로 <code>ghostlock</code> 바이너리를 받는다. 다운로드한 파일이 있는 폴더에서
+            터미널을 열고 아래 명령을 순서대로 실행한다.
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>명령어</span>
+              <button class="copy-button" type="button">복사</button>
+            </div>
+            <pre><code>adb push ghostlock /data/local/tmp/a/e
+adb shell chmod 755 /data/local/tmp/a/e
+adb shell /data/local/tmp/a/e</code></pre>
+          </div>
+          <p>
+            <code>waiting for su...</code>에서 멈춘 경우에는 KernelSU 앱을 열고 Shell 항목에 root 권한을 부여한다.
+          </p>
+          <div class="phone-grid">
+            <figure class="media phone">
+              <img src="assets/images/kernelsu-superuser-list.png" alt="KernelSU 슈퍼유저 목록에서 Shell이 ROOT 상태로 표시된 화면">
+              <figcaption>슈퍼유저 목록에서 Shell을 찾는다.</figcaption>
+            </figure>
+            <figure class="media phone">
+              <img src="assets/images/kernelsu-shell-profile.png" alt="KernelSU Shell App Profile에서 슈퍼유저 토글이 켜진 화면">
+              <figcaption>Shell의 슈퍼유저 토글을 켠다.</figcaption>
+            </figure>
+          </div>
+
+          <div class="output-card">
+            <div class="card-head readonly">
+              <span>성공 예시</span>
+              <span>읽기 전용</span>
+            </div>
+            <pre class="log-output"><code><span class="log-line"><span class="log-prefix log-info">[*]</span> kernel: 6.6.118-android15-8-g2e6b9c3812c5-ab15114928-4k</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> offsets matched: 6.6.118-android15-8-g2e6b9c3812c5-ab15114928-4k</span>
+<span class="log-omit" aria-label="일부 로그 생략"><span></span><span></span><span></span></span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> SELinux DISABLED</span>
+<span class="log-omit" aria-label="일부 로그 생략"><span></span><span></span><span></span></span>
+<span class="log-line"><span class="log-prefix log-info">[*]</span> child uid = 0</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> child is root!</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> root shell pid=11604 uid=0</span>
+<span class="log-line"><span class="log-prefix log-info">[*]</span> waiting for su...</span>
+<span class="log-callout">KernelSU 앱 실행 후 Shell에 ROOT 권한 부여</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> su ready, fixing SELinux policy</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> load_policy done</span></code></pre>
+          </div>
+          <p>
+            위의 핵심 줄이 보이면 GhostLock 실행이 끝난 상태다.
+          </p>
+          <figure class="media phone solo">
+            <img src="assets/images/kernelsu-home.png" alt="KernelSU 홈 화면에서 OnePlus Pad 3 정보와 Jailbreak mode가 표시된 화면">
+            <figcaption>탈옥 성공 시 KernelSU 앱 화면</figcaption>
+          </figure>
+        </section>
+
+        <section id="backup" class="section">
+          <p class="step-label">04 / 백업</p>
+          <h2>필요한 경우 현재 OCDT를 추출</h2>
+          <p>
+            <a href="#case-a">A의 사례</a>이고 기존 OCDT 백업이 없다면 현재 기기에서 OCDT를 먼저 추출한다. <a href="#case-b">B의 사례</a>라면
+            이 단계로는 문제를 해결할 수 없으므로, 예전에 백업해 둔 OCDT 파일을 사용해야 한다.
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>명령어</span>
+              <button class="copy-button" type="button">복사</button>
+            </div>
+            <pre><code>adb shell su -c dd if=/dev/block/bootdevice/by-name/ocdt of=/sdcard/ocdt.img
+adb pull /sdcard/ocdt.img</code></pre>
+          </div>
+          <div class="terminal-window" aria-label="OCDT 추출 성공 예시">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>명령 프롬프트</span>
+              <span class="readonly-label">읽기 전용</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">C:\&gt;</span> adb shell su -c dd if=/dev/block/bootdevice/by-name/ocdt of=/sdcard/ocdt.img
+256+0 records in
+256+0 records out
+131072 bytes (128 K) copied, 0.006 s, 21 M/s
+
+<span class="prompt">C:\&gt;</span> adb pull /sdcard/ocdt.img
+/sdcard/ocdt.img: 1 file pulled, 0 skipped. 17.0 MB/s (131072 bytes in 0.007s)
+
+<span class="prompt">C:\&gt;</span></code></pre>
+          </div>
+          <p>
+            PC에 <code>ocdt.img</code>가 복사되었는지 확인한다. 파일 크기가 128KB가 아니거나 <code>dd</code>가 실패했다면
+            다음 단계로 넘어가지 않는다.
+          </p>
+        </section>
+
+        <section id="ocdt" class="section">
+          <p class="step-label">05 / 수정</p>
+          <h2>OCDT를 수정하고 다시 쓰기</h2>
+          <p>
+            헥스 에디터는 <a href="https://hexed.it/">hexed.it</a>을 사용하면 된다. 백업해 둔 <code>ocdt.img</code>를 열고,
+            지정된 바이트를 수정한다. OnePlus Pad 2 Pro 기준으로는
+            <code>93 62 B3</code>를 <code>7F 8E 5F</code>로 바꾼다. OPPO Pad 4 Pro는 값이 다를 수 있지만 수정 위치는 동일할 가능성이 크다.
+          </p>
+          <div class="hex-panel">
+            <div>
+              <span class="hex-label">변경 전</span>
+              <code>93 62 B3</code>
+            </div>
+            <div>
+              <span class="hex-label">변경 후</span>
+              <code>7F 8E 5F</code>
+            </div>
+          </div>
+          <figure class="media wide ocdt-compare">
+            <img src="assets/images/hexed-ocdt-before-after.png" alt="hexed.it에서 OCDT 바이트를 93 62 B3에서 7F 8E 5F로 수정하는 전후 비교">
+            <figcaption>예시는 hexed.it 화면이다. 강조된 세 바이트만 바꾸고 저장한다.</figcaption>
+          </figure>
+          <p>
+            수정해서 저장한 파일은 <code>ocdt_new.img</code>로 이름을 바꾸고, 기존 <code>ocdt.img</code>와 같은 폴더에 둔다.
+            그 다음 아래 명령으로 기기에 복사하고 OCDT 파티션에 쓴다.
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>명령어</span>
+              <button class="copy-button" type="button">복사</button>
+            </div>
+            <pre><code>adb push ocdt_new.img /sdcard/
+adb shell su -c dd if=/sdcard/ocdt_new.img of=/dev/block/bootdevice/by-name/ocdt
+adb shell su -c reboot</code></pre>
+          </div>
+          <div class="terminal-window" aria-label="OCDT 쓰기 성공 예시">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>명령 프롬프트</span>
+              <span class="readonly-label">읽기 전용</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">C:\&gt;</span> adb push ocdt_new.img /sdcard/
+ocdt_new.img: 1 file pushed
+
+<span class="prompt">C:\&gt;</span> adb shell su -c dd if=/sdcard/ocdt_new.img of=/dev/block/bootdevice/by-name/ocdt
+256+0 records in
+256+0 records out
+131072 bytes copied
+
+<span class="prompt">C:\&gt;</span> adb shell su -c reboot</code></pre>
+          </div>
+          <p>
+            <code>records out</code>과 복사된 바이트 수가 보이면 쓰기 명령이 완료된 것이다.
+          </p>
+        </section>
+
+        <section id="check" class="section">
+          <p class="step-label">06 / 확인</p>
+          <h2>재부팅 후 펜 페어링 확인</h2>
+          <p>
+            재부팅이 끝나면 OnePlus Pad 3에서 펜 페어링이 정상적으로 되는지 확인한다. nRF Connect로 강제 연결해서
+            쓰고 있었다면 기존 Bluetooth 연결을 삭제한 뒤 다시 페어링해야 할 수 있다.
+          </p>
+          <p>
+            의도대로 복구가 완료됐다면, 재부팅을 수행하면서 이미 탈옥은 풀린 상태이므로 KernelSU 앱은 설치 제거해도 된다.
+          </p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      이 문서는 OPPO Pad 4 Pro / OnePlus Pad 2 Pro에서 OnePlus Pad 3로 변환한 뒤 필요한 복구 작업을 위해 작성한 문서다.
+      파일과 명령어는 본인 기기와 본인 백업을 기준으로 확인할 것.
+    </p>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
