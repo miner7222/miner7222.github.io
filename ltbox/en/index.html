@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LTBox Wiki</title>
+  <meta name="description" content="LTBox flashes and modifies firmware on recent Lenovo Qualcomm tablets: region conversion, root without unlocking, anti-rollback bypass, and EDL access.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/index.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/index.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/index.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/index.html">한국어</option>
+            <option value="index.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a class="is-current" aria-current="page" href="index.html">Home</a>
+        <a href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a href="root-a-device.html">Root a Device</a>
+        <a href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Home</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>LTBox</h1>
+        <p class="lead">LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. It can switch firmware between the <strong>PRC</strong> (China) and <strong>ROW</strong> (Global) regions, root and unroot the device, bypass anti-rollback, and read or write partitions over EDL (9008) mode.</p>
+        <div class="callout is-danger">
+          <strong>Educational purposes only.</strong>
+          <p>
+            Modifying firmware can brick your device, cause data loss, or void your warranty.
+            You use LTBox at your own risk.
+          </p>
+        </div>
+
+        <figure class="media">
+          <img src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="LTBox dashboard showing the connected device information" loading="lazy">
+          <figcaption>The LTBox dashboard with a connected device.</figcaption>
+        </figure>
+
+        <section class="section">
+          <p class="step-label">Quick start</p>
+          <h2 id="windows">Windows — <code>x86_64</code> / <code>arm64</code></h2>
+          <ol>
+            <li>Download the <a href="https://github.com/miner7222/LTBox/releases/latest">latest release</a> and extract the zip (no spaces or special characters in the path).</li>
+            <li>Double-click <strong><code>ltbox.exe</code></strong>.</li>
+            <li>Pick a task from the sidebar and follow the wizard.</li>
+          </ol>
+          <div class="callout">
+            <strong>Qualcomm USB drivers</strong>
+            <p>
+              LTBox can use either the <strong>kernel</strong> or the <strong>userspace</strong> Qualcomm USB driver,
+              switchable in <strong>Settings → Qualcomm USB driver</strong>. Windows defaults to the <strong>kernel</strong>
+              driver (the same one QFIL uses, so you can switch between the two tools without reinstalling). When the
+              selected driver is missing, the dashboard shows a driver banner — click <strong>Install</strong> and LTBox
+              downloads the matching signed release
+              (<a href="https://github.com/qualcomm/qcom-usb-kernel-drivers"><code>qcom-usb-kernel-drivers</code></a> or
+              <a href="https://github.com/qualcomm/qcom-usb-userspace-drivers"><code>qcom-usb-userspace-drivers</code></a>)
+              and runs its installer; approve the Windows UAC prompt when it appears. A reboot is recommended afterward.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="step-label">Quick start</p>
+          <h2 id="linux">Linux — <code>x86_64</code> / <code>aarch64</code></h2>
+          <ol>
+            <li>
+              <p>Install the runtime dependencies (Debian/Ubuntu shown — adapt for your distro):</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo apt install \
+  libusb-1.0-0 libudev1 \
+  libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 \
+  libxcb1 libxcb-render0 libxcb-shape0 libxcb-xfixes0 \
+  libfontconfig1 \
+  xdg-utils</code></pre>
+              </div>
+            </li>
+            <li>Download the <a href="https://github.com/miner7222/LTBox/releases/latest">latest release</a> Linux tarball and extract it (<code>tar -xzf LTBox-linux_*.tar.gz</code>). The executable bit on <code>ltbox</code> is preserved.</li>
+            <li>
+              <p>Install the udev rules so the desktop session can open the Qualcomm 9008 / Lenovo USB devices without root:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo ./ltbox --install-udev</code></pre>
+              </div>
+            </li>
+            <li><strong>Replug</strong> any connected device.</li>
+            <li>
+              <p>(Optional) Add an app-menu entry and icon (per-user, no root):</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>./ltbox --install-desktop</code></pre>
+              </div>
+              <p>
+                This drops a <code>.desktop</code> file under <code>~/.local/share/applications/</code> and the SVG icon
+                under <code>~/.local/share/icons/hicolor/scalable/apps/</code>. GNOME / KDE pick it up within a few
+                seconds. Re-run after moving the binary.
+              </p>
+            </li>
+            <li>Run <code>./ltbox</code>.</li>
+          </ol>
+          <div class="callout">
+            <strong>EDL driver mode (Linux)</strong>
+            <p>
+              The udev rules above cover ADB access and the <strong>userspace</strong> EDL path. On Debian-based distros
+              LTBox defaults to the <strong>kernel</strong> EDL driver (Qualcomm's <code>qud</code> package) and offers to
+              install it from the dashboard banner via <code>pkexec</code>. Non-Debian distros stay on userspace. Switch
+              modes anytime in <strong>Settings → Qualcomm USB driver</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <p class="step-label">Quick start</p>
+          <h2 id="macos">macOS — universal (Apple Silicon + Intel)</h2>
+          <p>Requires macOS 11 (Big Sur) or later.</p>
+          <ol>
+            <li>Download the <a href="https://github.com/miner7222/LTBox/releases/latest">latest release</a> macOS tarball (<code>LTBox-macos_universal-*.tar.gz</code>) and extract it (<code>tar -xzf LTBox-macos_universal-*.tar.gz</code>).</li>
+            <li>(Optional) Move <strong><code>LTBox.app</code></strong> to <code>/Applications</code>.</li>
+            <li>
+              <p>The bundle is ad-hoc signed, so Gatekeeper blocks the first launch. Clear the quarantine once, either way:</p>
+              <ul>
+                <li><strong>right-click <code>LTBox.app</code> → Open</strong>, then confirm in the dialog, <strong>or</strong></li>
+                <li>run <code>xattr -dr com.apple.quarantine /path/to/LTBox.app</code>.</li>
+              </ul>
+            </li>
+            <li>Open <strong><code>LTBox.app</code></strong>, pick a task from the sidebar, and follow the wizard.</li>
+          </ol>
+          <div class="callout">
+            <strong>Still won't open / "LTBox was blocked"?</strong>
+            <p>
+              macOS may still block the app even after the steps above. Open
+              <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the <strong>Security</strong>
+              section, and click <strong>Open Anyway</strong> next to the <em>"LTBox" was blocked to protect your Mac</em>
+              message, then confirm with Touch ID or your password.
+            </p>
+          </div>
+          <p>
+            No separate USB driver setup is needed on macOS — the Qualcomm 9008 (EDL) and ADB devices are reached
+            directly through the bundled libusb. Replug a device if it isn't detected.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="guides">Guides</h2>
+          <div class="link-cards">
+            <a class="link-card" href="connecting-a-device.html">
+              <strong>Connecting a Device</strong>
+              <span>Install the drivers and connect your tablet. Read this first.</span>
+            </a>
+            <a class="link-card" href="install-other-region-firmware.html">
+              <strong>Install Other Region Firmware</strong>
+              <span>Put global firmware on a China device, or the reverse.</span>
+            </a>
+            <a class="link-card" href="install-same-region-firmware.html">
+              <strong>Install Same Region Firmware</strong>
+              <span>Reinstall or restore firmware for your device's original region.</span>
+            </a>
+            <a class="link-card" href="root-a-device.html">
+              <strong>Root a Device</strong>
+              <span>Root your tablet without unlocking the bootloader.</span>
+            </a>
+            <a class="link-card" href="unroot-a-device.html">
+              <strong>Unroot a Device</strong>
+              <span>Restore the stock boot image from your root backup.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 id="supported-devices">Supported devices</h2>
+          <p>
+            The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on has this
+            vulnerability patched.
+          </p>
+          <div class="table-wrap">
+            <table class="wiki-table">
+              <thead>
+                <tr><th>Device</th><th>ZUXOS</th><th>ZUI</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Legion Tab Y700 2nd Gen</td><td>Full support</td><td><code>17.0.339</code> and earlier †</td></tr>
+                <tr><td>Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI</td><td><code>1.5.04.428</code> and earlier †</td><td><code>17.5.04.059</code> and earlier †</td></tr>
+                <tr><td>Yoga Pad Pro AI / Yoga Tab Plus AI</td><td><code>1.5.10.186</code> and earlier †</td><td><code>17.5.10.096</code> and earlier †</td></tr>
+                <tr><td>Legion Tab Y700 3rd Gen</td><td><code>1.5.10.236</code> and earlier †</td><td><code>17.5.10.170</code> and earlier †</td></tr>
+                <tr><td>Legion Tab Y700 4th Gen</td><td><code>1.5.10.138</code> and earlier †</td><td>NONE</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">
+            <strong>† Cutoff.</strong> Some models received an OTA that replaces the <code>AvbRSAPublicKey</code>
+            embedded in the ABL from the AOSP test key to a new key.
+          </p>
+          <p>
+            On some 2026 hardware the above vulnerability is gone, but a new GBL exploit lets unsigned code run through
+            <code>efisp</code> — LTBox supports most features on the device below through that path.
+          </p>
+          <div class="table-wrap">
+            <table class="wiki-table">
+              <thead>
+                <tr><th>Device</th><th>ZUXOS</th><th>ZUI</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Legion Tab Y700 5th Gen</td><td>Full support</td><td>Full support</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 id="reference">Reference</h2>
+          <div class="link-cards">
+            <a class="link-card" href="how-it-works.html">
+              <strong>How It Works</strong>
+              <span>The technology behind region conversion, rooting, anti-rollback bypass, and EDL flashing.</span>
+            </a>
+            <a class="link-card" href="troubleshooting.html">
+              <strong>Troubleshooting</strong>
+              <span>Fixes for known issues (TEE repair, Play Integrity, Widevine).</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 id="links">Links</h2>
+          <div class="link-strip">
+            <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+            <a href="https://github.com/miner7222/LTBox">Main repository</a>
+          </div>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <span></span>
+        <a class="pager-next" href="connecting-a-device.html"><span>Next</span><strong>Connecting a Device</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#windows">Windows — x86_64 / arm64</a>
+      <a href="#linux">Linux — x86_64 / aarch64</a>
+      <a href="#macos">macOS — universal (Apple Silicon + Intel)</a>
+      <a href="#guides">Guides</a>
+      <a href="#supported-devices">Supported devices</a>
+      <a href="#reference">Reference</a>
+      <a href="#links">Links</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Connecting a Device · LTBox Wiki</title>
+  <meta name="description" content="Install the Qualcomm USB drivers, enable USB debugging, and confirm that LTBox sees your Lenovo tablet.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/connecting-a-device.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/connecting-a-device.html">한국어</option>
+            <option value="connecting-a-device.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a href="index.html">Home</a>
+        <a class="is-current" aria-current="page" href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a href="root-a-device.html">Root a Device</a>
+        <a href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Connecting a Device</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>Connecting a Device</h1>
+        <p class="lead">Most tasks in LTBox only work while a device is connected. This page shows how to set up the drivers and connect your tablet.</p>
+        <section class="section">
+          <p class="step-label">01 / Drivers</p>
+          <h2 id="install-drivers">Install the Qualcomm USB drivers (Windows)</h2>
+          <p>
+            LTBox can use either the <strong>kernel</strong> or the <strong>userspace</strong> Qualcomm USB driver,
+            selectable in <strong>Settings → Qualcomm USB driver</strong>. Windows defaults to the <strong>kernel</strong>
+            driver — the same one QFIL uses, so you can switch between the two tools without reinstalling. If the
+            selected driver is missing, the dashboard shows a driver banner.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd" alt="LTBox dashboard showing the missing Qualcomm USB driver banner" loading="lazy">
+            <figcaption>The driver banner appears when the selected driver is not installed.</figcaption>
+          </figure>
+          <ol>
+            <li>Click the <strong>Download &amp; Install</strong> button.</li>
+            <li>LTBox downloads and installs the matching official release — <a href="https://github.com/qualcomm/qcom-usb-kernel-drivers">qualcomm/qcom-usb-kernel-drivers</a> for kernel mode, <a href="https://github.com/qualcomm/qcom-usb-userspace-drivers">qualcomm/qcom-usb-userspace-drivers</a> for userspace mode — and runs its installer (approve the Windows UAC prompt).</li>
+            <li>When the log says the install finished, <strong>reboot your PC once</strong>. This is recommended.</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <p class="step-label">02 / Connect</p>
+          <h2 id="connect-the-device">Connect the device</h2>
+          <ol>
+            <li>On the tablet, open <strong>Developer options</strong> and turn on <strong>USB debugging</strong>.</li>
+            <li>Connect the tablet to your PC and start LTBox.</li>
+            <li>When the <strong>Allow USB debugging</strong> pop-up appears on the tablet, tap <strong>Allow</strong>.</li>
+          </ol>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/d7738508-882b-4d62-87b4-02ef94559ff6" alt="Allow USB debugging prompt on the tablet" loading="lazy">
+            <figcaption>Accept the USB debugging prompt on the tablet.</figcaption>
+          </figure>
+          <h3>If you see an adb server conflict</h3>
+          <p>If the dashboard shows:</p>
+          <blockquote>An external adb server is holding the USB interface. Kill it to let LTBox connect.</blockquote>
+          <p>
+            click the <strong>Kill Server</strong> button next to the message. This stops the other adb server so LTBox
+            can take over the USB connection.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553" alt="LTBox dashboard showing the external adb server warning and the Kill Server button" loading="lazy">
+            <figcaption>Kill the external adb server from the dashboard.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">03 / Confirm</p>
+          <h2 id="confirm-the-connection">Confirm the connection</h2>
+          <p>
+            When the dashboard shows your device information (Model, RAM, Storage, Slot, Anti-Rollback, Firmware), the
+            device is connected.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="LTBox dashboard listing model, RAM, storage, slot, anti-rollback and firmware" loading="lazy">
+            <figcaption>Device information means LTBox is connected.</figcaption>
+          </figure>
+          <p>
+            The status indicator at the <strong>bottom-left</strong> corner shows the current connection mode (for
+            example <strong>ADB</strong>, <strong>Bootloader</strong>, or <strong>EDL</strong>).
+          </p>
+          <div class="callout">
+            <strong>Mode differences</strong>
+            <p>
+              <strong>Bootloader</strong> mode also shows device information on the dashboard.
+              <strong>EDL</strong> mode does <strong>not</strong> show device information — check the status indicator
+              at the bottom-left instead.
+            </p>
+          </div>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-prev" href="index.html"><span>Previous</span><strong>Home</strong></a>
+        <a class="pager-next" href="install-same-region-firmware.html"><span>Next</span><strong>Install Same Region Firmware</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#install-drivers">Install the Qualcomm USB drivers (Windows)</a>
+      <a href="#connect-the-device">Connect the device</a>
+      <a href="#confirm-the-connection">Confirm the connection</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

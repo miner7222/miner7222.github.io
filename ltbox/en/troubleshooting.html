@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Troubleshooting · LTBox Wiki</title>
+  <meta name="description" content="Fixes for known LTBox issues: launch crashes on Windows, a damaged TEE, partial Play Integrity verdicts, and Widevine dropping to L3.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/troubleshooting.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/troubleshooting.html">한국어</option>
+            <option value="troubleshooting.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a href="index.html">Home</a>
+        <a href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a href="root-a-device.html">Root a Device</a>
+        <a href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a class="is-current" aria-current="page" href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Troubleshooting</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>Troubleshooting</h1>
+        <p class="lead">This page collects fixes for known issues. More will be added over time.</p>
+        <section class="section">
+          <h2 id="launch-crash">LTBox crashes on launch or shows a blank window (Windows)</h2>
+          <p>
+            On some gaming/hybrid-GPU laptops the GPU's OpenGL driver crashes when LTBox starts. LTBox defaults to the
+            DirectX 12 renderer on Windows to avoid this, but if it still won't start:
+          </p>
+          <ul>
+            <li>
+              <p>Launch it once in software safe-mode from a terminal in the LTBox folder:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>PowerShell</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>$env:ICED_BACKEND = "tiny-skia"; .\ltbox.exe</code></pre>
+              </div>
+            </li>
+            <li>Or force a specific GPU backend with <code>WGPU_BACKEND</code> (<code>dx12</code>, <code>vulkan</code>, or <code>gl</code>).</li>
+            <li>Forcing LTBox onto the discrete GPU in <strong>Windows → Settings → Display → Graphics</strong> also avoids the integrated GPU's faulty driver.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 id="repair-tee">Repair a damaged TEE</h2>
+          <div class="callout">
+            <strong>Scope</strong>
+            <p>This guide is for the <strong>Legion Tab Y700 5th Gen (TB323FU)</strong>.</p>
+          </div>
+          <p>
+            If you flashed a efi build (from a
+            <a href="https://github.com/superturtlee/gbl_root_canoe">superturtlee/gbl_root_canoe</a> release) to
+            <code>efisp</code> on a locked bootloader, Google stops issuing remote keys to the device. The
+            bootloader-unlock state gets fused into the TrustZone (TZ), so even the usual recovery steps — unlocking and
+            relocking the bootloader, or erasing <code>efisp</code> — leave the TEE still being broken.
+          </p>
+          <p>
+            In this state, Play Integrity fails all three verdicts (Basic, Device, and Strong). You might dodge the
+            Widevine downgrade with luck, but it won't hold. Here's how to fix it:
+          </p>
+          <ol>
+            <li>If the bootloader is unlocked, relock it. Then download the efi that matches your firmware from the <a href="https://github.com/miner7222/gbl_root_canoe">miner7222/gbl_root_canoe</a> releases and flash it to <code>efisp</code>.</li>
+            <li>You'll know the efi is right if it leaves your data intact. Once you've confirmed that, root the device — see <a href="root-a-device.html">Root a Device</a>.</li>
+            <li>In your root manager app, grant root to <code>shell</code>. Connect the device to your PC, then launch <strong>Windows Terminal as administrator</strong>.</li>
+            <li>Install ADB platform-tools with <code>winget install Google.PlatformTools</code>, then close the Terminal window completely and reopen it so the new <code>adb</code> is picked up from <code>PATH</code>.</li>
+            <li>
+              <p>Run:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>adb shell
+su -c 'LD_LIBRARY_PATH=/vendor/lib64/hw KmInstallKeybox Keybox_file Device_ID true true'</code></pre>
+              </div>
+            </li>
+            <li>Check Play Integrity and Widevine — everything should be back to normal. The fix sticks unless you flash a wrong efi file again.</li>
+          </ol>
+          <p>Once TEE is fixed, it stays there even after you <a href="unroot-a-device.html">unroot</a>.</p>
+        </section>
+
+        <section class="section">
+          <h2 id="play-integrity">Play Integrity passes only partially</h2>
+          <p>If Play Integrity still doesn't fully pass even with a locked bootloader, the likely causes are:</p>
+          <ol>
+            <li><strong>Country code</strong> set to a region where the model was never officially sold. (For example, on the Y700 Gen 5 a country code of <code>RU</code> passes only Basic.)</li>
+            <li><strong>A beta build is installed.</strong> This can start passing once that build is promoted to an official stable release.</li>
+            <li><strong>An old security patch level.</strong> Any one of the Boot, System, or Vendor security patch levels being more than a year old is enough to fail.</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2 id="widevine">Widevine shows L3</h2>
+          <p>Uninstall and reinstall the affected app once. If it's still L3, you'll need root temporarily:</p>
+          <ol>
+            <li>Root your device following <a href="root-a-device.html">Root a Device</a>, then follow this XDA guide: <a href="https://xdaforums.com/t/fix-widevine-l1-unlocked-bootloader.4731374/">Fix Widevine L1 (unlocked bootloader)</a>.</li>
+            <li>Afterward, clear the affected app's data (or reinstall it) and check again.</li>
+          </ol>
+          <p>Once Widevine is back to L1, it stays there even after you <a href="unroot-a-device.html">unroot</a>.</p>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-prev" href="how-it-works.html"><span>Previous</span><strong>How It Works</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#launch-crash">LTBox crashes on launch or shows a blank window (Windows)</a>
+      <a href="#repair-tee">Repair a damaged TEE</a>
+      <a href="#play-integrity">Play Integrity passes only partially</a>
+      <a href="#widevine">Widevine shows L3</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

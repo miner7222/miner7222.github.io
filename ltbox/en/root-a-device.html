@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Root a Device · LTBox Wiki</title>
+  <meta name="description" content="Root a Lenovo tablet with LTBox without unlocking the bootloader, and keep the boot image backup you will need to unroot.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/root-a-device.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/root-a-device.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/root-a-device.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/root-a-device.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/root-a-device.html">한국어</option>
+            <option value="root-a-device.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a href="index.html">Home</a>
+        <a href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a class="is-current" aria-current="page" href="root-a-device.html">Root a Device</a>
+        <a href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Root a Device</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>Root a Device</h1>
+        <p class="lead">LTBox can root your device <strong>without unlocking the bootloader</strong>. Connect the tablet in USB debugging mode first (see <a href="connecting-a-device.html">Connecting a Device</a>), then click <strong>Root Device</strong> in the sidebar and follow the wizard.</p>
+        <section class="section">
+          <p class="step-label">01 / Provider</p>
+          <h2 id="which-provider">Which root provider should I choose?</h2>
+          <p>
+            Because LTBox roots without unlocking the bootloader, your device stays locked — a real advantage, since
+            most app integrity checks pass far more easily on a locked device. For that reason,
+            <strong>KernelSU Variants → LKM → KernelSU → Stable</strong> is all most users need.
+          </p>
+        </section>
+
+        <section class="section">
+          <p class="step-label">02 / Loader</p>
+          <h2 id="edl-loader">EDL loader</h2>
+          <p>
+            You supply the EDL loader, extracted from your device's firmware. The firmware version and region don't
+            matter — only the model has to match.
+          </p>
+          <ul>
+            <li><strong>Legion Tab Y700 5th Gen</strong> — <code>qsahara_device_programmer.xml</code></li>
+            <li><strong>All other models</strong> — <code>xbl_s_devprg_ns.melf</code></li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <p class="step-label">03 / Start</p>
+          <h2 id="confirm-and-start">Confirm and start</h2>
+          <p>Review your choices on the <strong>Confirm</strong> screen, then press <strong>Start</strong>.</p>
+          <p>
+            LTBox downloads the root files from the selected provider's GitHub, and dumps the <code>init_boot.img</code>
+            (or <code>boot.img</code>) and <code>vbmeta.img</code> it needs from the device. It then patches and re-signs
+            them, flashes the result, and reboots. This is usually quick, and the device may reboot a few times. When it
+            finishes, open your provider's manager app from the app drawer to confirm root.
+          </p>
+        </section>
+
+        <section class="section">
+          <p class="step-label">04 / Backup</p>
+          <h2 id="keep-your-backup">Keep your backup</h2>
+          <p>
+            Every supported model except the Legion Tab Y700 4th Gen enforces rollback protection. If LTBox had to
+            bypass it when you flashed firmware — installing other-region firmware, or downgrading within the same
+            region — the device's <code>vbmeta</code> no longer matches the one in the firmware package you downloaded.
+          </p>
+          <div class="callout is-danger">
+            <strong>Keep the backup folder</strong>
+            <p>
+              If that applies to you, <strong>keep the <code>backup_init_boot</code> (or <code>backup_boot</code>)
+              folder</strong> that LTBox writes during rooting — next to <code>ltbox.exe</code> on Windows, or under
+              LTBox's data directory on Linux/macOS. When you later unroot, point LTBox at that backup folder instead of
+              the original firmware's images. Otherwise the device can fail to boot, and if the backup is gone you may
+              have to reflash the entire firmware.
+            </p>
+          </div>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-prev" href="install-other-region-firmware.html"><span>Previous</span><strong>Install Other Region Firmware</strong></a>
+        <a class="pager-next" href="unroot-a-device.html"><span>Next</span><strong>Unroot a Device</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#which-provider">Which root provider should I choose?</a>
+      <a href="#edl-loader">EDL loader</a>
+      <a href="#confirm-and-start">Confirm and start</a>
+      <a href="#keep-your-backup">Keep your backup</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

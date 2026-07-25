@@ -1,3 +1,10 @@
+const LABELS = {
+  ko: { copy: "복사", copied: "복사됨", failed: "실패" },
+  en: { copy: "Copy", copied: "Copied", failed: "Failed" },
+};
+
+const labels = LABELS[document.documentElement.lang] ?? LABELS.en;
+
 const copyButtons = document.querySelectorAll(".copy-button");
 
 async function copyText(text) {
@@ -31,18 +38,27 @@ copyButtons.forEach((button) => {
 
     try {
       await copyText(code);
-      const original = button.textContent;
-      button.textContent = "복사됨";
+      button.textContent = labels.copied;
       button.disabled = true;
       window.setTimeout(() => {
-        button.textContent = original;
+        button.textContent = labels.copy;
         button.disabled = false;
       }, 1400);
     } catch {
-      button.textContent = "실패";
+      button.textContent = labels.failed;
       window.setTimeout(() => {
-        button.textContent = "복사";
+        button.textContent = labels.copy;
       }, 1400);
+    }
+  });
+});
+
+// Each option carries the counterpart page for that language.
+document.querySelectorAll(".lang-select").forEach((select) => {
+  select.addEventListener("change", () => {
+    const target = select.value;
+    if (target) {
+      window.location.href = target;
     }
   });
 });

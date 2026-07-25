@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Install Other Region Firmware · LTBox Wiki</title>
+  <meta name="description" content="Convert a Lenovo tablet between the PRC and ROW regions with the LTBox Flash Firmware wizard.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/install-other-region-firmware.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/install-other-region-firmware.html">한국어</option>
+            <option value="install-other-region-firmware.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a href="index.html">Home</a>
+        <a href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a class="is-current" aria-current="page" href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a href="root-a-device.html">Root a Device</a>
+        <a href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Install Other Region Firmware</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>Install Other Region Firmware</h1>
+        <p class="lead">This page uses one example: installing the global <strong>Yoga Tab Plus AI</strong> firmware onto a China <strong>Yoga Pad Pro AI</strong> (the same model sold in a different region).</p>
+        <p>The current China firmware version does not matter. It can be older or newer.</p>
+        <p>
+          You can start once the device is connected in <strong>USB debugging</strong> mode or <strong>Bootloader</strong>
+          mode. See <a href="connecting-a-device.html">Connecting a Device</a> for help.
+        </p>
+        <p>In the sidebar, click <strong>Flash Firmware</strong> and follow the wizard.</p>
+
+        <section class="section">
+          <p class="step-label">01 / Region</p>
+          <h2 id="region">Region</h2>
+          <p>
+            Choose your device's <strong>original</strong> hardware region, no matter which firmware is currently
+            installed. In this example it is <strong>PRC</strong>.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/4eedd79b-de16-4433-aef6-cd5ac714d9ef" alt="Select Device Region step in the LTBox wizard" loading="lazy">
+            <figcaption>Select the device's original region.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">02 / Target</p>
+          <h2 id="flash-target">Flash Target</h2>
+          <p>
+            Compare the device's original region with the firmware region. In this example, the regions are different,
+            so choose <strong>Install other region firmware</strong>.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/71e7fe22-0375-48d1-a613-fd1205c695b7" alt="Select Flash Target step in the LTBox wizard" loading="lazy">
+            <figcaption>Different regions, so pick the other-region target.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">03 / Data</p>
+          <h2 id="data-mode">Data Mode</h2>
+          <p>
+            Choose whether to keep or erase user data. When the installed firmware region and the target firmware region
+            are different, you must choose <strong>Wipe Data</strong>. (If a different-region firmware is already
+            installed and you are only reinstalling or updating it, <strong>Keep Data</strong> is fine.)
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/d69f6fe7-2a47-4f34-a076-c657f9617772" alt="Select Data Mode step in the LTBox wizard" loading="lazy">
+            <figcaption>Region change requires Wipe Data.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">04 / Country</p>
+          <h2 id="country-code">Country Code</h2>
+          <p>
+            After you choose <strong>Wipe Data</strong>, LTBox asks for a country code. Usually pick the country where
+            you live. This mainly controls which Wi-Fi channels are allowed. It does not change much else.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/85c6ecef-e108-4c01-8a89-f52755fe5bb4" alt="Select Country Code step in the LTBox wizard" loading="lazy">
+            <figcaption>The country code mostly affects allowed Wi-Fi channels.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">05 / Folder</p>
+          <h2 id="firmware-folder">Firmware Folder</h2>
+          <p>
+            Select the folder that contains the firmware images. In this example it is the
+            <code>TB520FU_ROW_OPEN_USER_Q00002.0_W_ZUI_17.5.10.096_ST_251127\image</code> folder.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/905890cf-147e-43a7-a744-fd17ca5ee069" alt="Select Firmware Folder step in the LTBox wizard" loading="lazy">
+            <figcaption>Point LTBox at the folder holding the firmware images.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">06 / Confirm</p>
+          <h2 id="confirm">Confirm</h2>
+          <p>
+            Check the options you selected, then click <strong>Start</strong>. The task begins and the device reboots
+            several times as needed.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/278e5f90-a20c-4381-9bb6-4ceb93fb9ddc" alt="Confirm step in the LTBox wizard" loading="lazy">
+            <figcaption>Review every option before starting.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">07 / Flash</p>
+          <h2 id="flash">Flash</h2>
+          <p>
+            The <strong>Flash firmware partitions</strong> step takes the longest. You can click <strong>Show log</strong>
+            to see more detailed progress.
+          </p>
+          <figure class="media">
+            <img src="https://github.com/user-attachments/assets/0d09406b-e68a-49c3-a3b5-fca9f4379625" alt="LTBox executing the flash steps" loading="lazy">
+            <figcaption>Flashing partitions is the longest step.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <p class="step-label">08 / Done</p>
+          <h2 id="done">Done</h2>
+          <p>When it finishes, the Yoga Pad Pro AI boots with the Yoga Tab Plus AI firmware installed.</p>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-prev" href="install-same-region-firmware.html"><span>Previous</span><strong>Install Same Region Firmware</strong></a>
+        <a class="pager-next" href="root-a-device.html"><span>Next</span><strong>Root a Device</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#region">Region</a>
+      <a href="#flash-target">Flash Target</a>
+      <a href="#data-mode">Data Mode</a>
+      <a href="#country-code">Country Code</a>
+      <a href="#firmware-folder">Firmware Folder</a>
+      <a href="#confirm">Confirm</a>
+      <a href="#flash">Flash</a>
+      <a href="#done">Done</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

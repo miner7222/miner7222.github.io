@@ -6,33 +6,37 @@
   <meta name="color-scheme" content="light">
   <title>OPPO Pad 4 Pro / OnePlus Pad 2 Pro에서 OnePlus Pad 3 변환 후 OCDT 복구</title>
   <meta name="description" content="GhostLock으로 임시 root를 얻고 잘못된 OCDT를 교체하는 한국어 복구 가이드다.">
+  <link rel="canonical" href="https://miner7222.github.io/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/en/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/en/ghostlock-ocdt-recovery.html">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header">
-    <nav class="topbar" aria-label="문서 이동">
+    <nav class="topbar" aria-label="사이트 이동">
       <a class="brand" href="index.html" aria-label="메인으로 이동">
-        <span class="brand-mark">GL</span>
-        <span>OCDT 복구 노트</span>
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <a href="#ghostlock">GhostLock</a>
-          <a href="#ocdt">OCDT 교체</a>
-          <a href="#check">확인</a>
+          <a class="is-current" aria-current="true" href="index.html">글</a>
+          <a href="ltbox/ko/index.html">LTBox</a>
         </div>
         <label class="language-picker">
           <span>언어</span>
-          <select aria-label="언어 선택">
-            <option selected>한국어</option>
-            <option disabled>영어 준비 중</option>
+          <select class="lang-select" aria-label="언어 선택">
+            <option value="ghostlock-ocdt-recovery.html" selected>한국어</option>
+            <option value="en/ghostlock-ocdt-recovery.html">English</option>
           </select>
         </label>
       </div>
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero">
       <div class="hero-copy">
         <p class="kicker">OnePlus Pad 3 변환 후 복구</p>
@@ -180,11 +184,11 @@ adb shell /data/local/tmp/a/e</code></pre>
           </p>
           <div class="phone-grid">
             <figure class="media phone">
-              <img src="assets/images/kernelsu-superuser-list.png" alt="KernelSU 슈퍼유저 목록에서 Shell이 ROOT 상태로 표시된 화면">
+              <img src="assets/images/kernelsu-superuser-list.png" alt="KernelSU 슈퍼유저 목록에서 Shell이 ROOT 상태로 표시된 화면" loading="lazy">
               <figcaption>슈퍼유저 목록에서 Shell을 찾는다.</figcaption>
             </figure>
             <figure class="media phone">
-              <img src="assets/images/kernelsu-shell-profile.png" alt="KernelSU Shell App Profile에서 슈퍼유저 토글이 켜진 화면">
+              <img src="assets/images/kernelsu-shell-profile.png" alt="KernelSU Shell App Profile에서 슈퍼유저 토글이 켜진 화면" loading="lazy">
               <figcaption>Shell의 슈퍼유저 토글을 켠다.</figcaption>
             </figure>
           </div>
@@ -211,7 +215,7 @@ adb shell /data/local/tmp/a/e</code></pre>
             위의 핵심 줄이 보이면 GhostLock 실행이 끝난 상태다.
           </p>
           <figure class="media phone solo">
-            <img src="assets/images/kernelsu-home.png" alt="KernelSU 홈 화면에서 OnePlus Pad 3 정보와 Jailbreak mode가 표시된 화면">
+            <img src="assets/images/kernelsu-home.png" alt="KernelSU 홈 화면에서 OnePlus Pad 3 정보와 Jailbreak mode가 표시된 화면" loading="lazy">
             <figcaption>탈옥 성공 시 KernelSU 앱 화면</figcaption>
           </figure>
         </section>
@@ -276,7 +280,7 @@ adb pull /sdcard/ocdt.img</code></pre>
             </div>
           </div>
           <figure class="media wide ocdt-compare">
-            <img src="assets/images/hexed-ocdt-before-after.png" alt="hexed.it에서 OCDT 바이트를 93 62 B3에서 7F 8E 5F로 수정하는 전후 비교">
+            <img src="assets/images/hexed-ocdt-before-after.png" alt="hexed.it에서 OCDT 바이트를 93 62 B3에서 7F 8E 5F로 수정하는 전후 비교" loading="lazy">
             <figcaption>예시는 hexed.it 화면이다. 강조된 세 바이트만 바꾸고 저장한다.</figcaption>
           </figure>
           <p>
@@ -333,10 +337,7 @@ ocdt_new.img: 1 file pushed
   </main>
 
   <footer class="site-footer">
-    <p>
-      이 문서는 OPPO Pad 4 Pro / OnePlus Pad 2 Pro에서 OnePlus Pad 3로 변환한 뒤 필요한 복구 작업을 위해 작성한 문서다.
-      파일과 명령어는 본인 기기와 본인 백업을 기준으로 확인할 것.
-    </p>
+    <p>이 문서는 OPPO Pad 4 Pro / OnePlus Pad 2 Pro에서 OnePlus Pad 3로 변환한 뒤 필요한 복구 작업을 위해 작성한 문서다. 파일과 명령어는 본인 기기와 본인 백업을 기준으로 확인할 것.</p>
   </footer>
 
   <script src="assets/site.js"></script>

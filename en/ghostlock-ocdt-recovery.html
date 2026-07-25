@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Recovering the OCDT after an OPPO Pad 4 Pro / OnePlus Pad 2 Pro to OnePlus Pad 3 conversion</title>
+  <meta name="description" content="Get temporary root with GhostLock and rewrite a wrong OCDT on a locked bootloader.">
+  <link rel="canonical" href="https://miner7222.github.io/en/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/en/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ghostlock-ocdt-recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/en/ghostlock-ocdt-recovery.html">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a class="is-current" aria-current="true" href="index.html">Posts</a>
+          <a href="../ltbox/en/index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ghostlock-ocdt-recovery.html">한국어</option>
+            <option value="ghostlock-ocdt-recovery.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Recovery after a OnePlus Pad 3 conversion</p>
+        <h1>Replacing a wrong OCDT with GhostLock</h1>
+        <p class="lead">
+          What to do when an OPPO Pad 4 Pro or OnePlus Pad 2 Pro converted to OnePlus Pad 3 firmware loses pen
+          detection or bootloader access: rewrite the OCDT while the bootloader stays locked.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#prepare">Start with the prep</a>
+          <a class="secondary-link" href="https://github.com/miner7222/ghostlock-oneplus/releases/download/20260723/ghostlock">Download GhostLock</a>
+        </div>
+      </div>
+      <aside class="scope-panel" aria-label="Scope">
+        <h2>Tested on</h2>
+        <dl>
+          <div>
+            <dt>Device</dt>
+            <dd>OnePlus Pad 3</dd>
+          </div>
+          <div>
+            <dt>Firmware</dt>
+            <dd>OxygenOS 16.0.9.400</dd>
+          </div>
+          <div>
+            <dt>Bootloader</dt>
+            <dd>Locked</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="notice danger" aria-labelledby="read-first">
+      <div>
+        <p class="eyebrow">Read first</p>
+        <h2 id="read-first">This is a recovery procedure</h2>
+      </div>
+      <p>
+        If you can unlock the bootloader, unlocking it and flashing the OCDT from fastboot is easier to recover
+        from when something goes wrong. This page assumes bootloader access is already blocked, or that
+        unlocking the bootloader is not possible.
+      </p>
+    </section>
+
+    <section class="content-grid">
+      <aside class="toc" aria-label="Contents">
+        <p>Steps</p>
+        <a href="#cases">When you need this</a>
+        <a href="#prepare">Prepare</a>
+        <a href="#ghostlock">Run GhostLock</a>
+        <a href="#backup">Back up the OCDT</a>
+        <a href="#ocdt">Edit and write the OCDT</a>
+        <a href="#check">Check after reboot</a>
+      </aside>
+
+      <article class="article">
+        <section id="cases" class="section">
+          <p class="step-label">01 / Scope</p>
+          <h2>When you need this</h2>
+          <p>
+            This procedure uses the GhostLock (CVE-2026-43499) vulnerability to get temporary root — a jailbreak
+            that disappears on reboot — and replaces a wrong OCDT with it. If neither situation below applies to
+            you, it is safer not to continue.
+          </p>
+          <div class="case-list">
+            <div id="case-a" class="case-card">
+              <strong>A</strong>
+              <p>The OCDT was never converted after the firmware conversion, so the pen is not detected.</p>
+            </div>
+            <div id="case-b" class="case-card">
+              <strong>B</strong>
+              <p>The OCDT was converted too, so the pen works, but the bootloader can no longer be reached.</p>
+            </div>
+          </div>
+          <p>
+            Case B needs the original OCDT you backed up yourself earlier. Without that backup, this method cannot
+            undo the loss of bootloader access. Using someone else's OCDT from the internet is pointless.
+          </p>
+          <div class="callout">
+            <strong>Tested build</strong>
+            <p>
+              The GhostLock run on this page was confirmed on OxygenOS 16.0.9.400. There is no guarantee that the
+              same vulnerability keeps working on later builds.
+            </p>
+          </div>
+        </section>
+
+        <section id="prepare" class="section">
+          <p class="step-label">02 / Prepare</p>
+          <h2>Get the KernelSU app and ADB ready</h2>
+          <p>
+            Install the KernelSU APK on the device first. If the GhostLock run stops at
+            <code>waiting for su...</code>, you have to grant root to Shell from the KernelSU app.
+          </p>
+          <div class="link-strip">
+            <a href="https://github.com/tiann/KernelSU/releases/download/v3.2.5/KernelSU_v3.2.5_32525-release.apk">Download the KernelSU APK</a>
+            <a href="https://github.com/miner7222/ghostlock-oneplus/releases/download/20260723/ghostlock">Download GhostLock</a>
+          </div>
+
+          <h3>Install Platform Tools on Windows</h3>
+          <p>Open Windows Terminal or Command Prompt as administrator and run:</p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>Command</span>
+              <button class="copy-button" type="button">Copy</button>
+            </div>
+            <pre><code>winget install --id Google.PlatformTools</code></pre>
+          </div>
+          <p>When the install finishes, close the terminal window completely and open it again so the new PATH takes effect.</p>
+          <div class="terminal-window" aria-label="Platform Tools install example">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>Administrator: Windows Terminal</span>
+              <span class="readonly-label">read-only</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">PS C:\Users\JSP&gt;</span> winget install --id Google.PlatformTools
+Found Google Platform Tools [Google.PlatformTools]
+Installing package...
+Successfully installed</code></pre>
+          </div>
+          <p>The <code>adb</code> and <code>fastboot</code> commands are now available in a new terminal window.</p>
+        </section>
+
+        <section id="ghostlock" class="section">
+          <p class="step-label">03 / GhostLock</p>
+          <h2>Download and run the GhostLock binary</h2>
+          <p>
+            Use the GhostLock download button to get the <code>ghostlock</code> binary. Open a terminal in the folder
+            that holds the downloaded file and run these commands in order.
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>Command</span>
+              <button class="copy-button" type="button">Copy</button>
+            </div>
+            <pre><code>adb push ghostlock /data/local/tmp/a/e
+adb shell chmod 755 /data/local/tmp/a/e
+adb shell /data/local/tmp/a/e</code></pre>
+          </div>
+          <p>
+            If it stops at <code>waiting for su...</code>, open the KernelSU app and grant root to the Shell entry.
+          </p>
+          <div class="phone-grid">
+            <figure class="media phone">
+              <img src="../assets/images/kernelsu-superuser-list.png" alt="KernelSU superuser list showing Shell marked as ROOT" loading="lazy">
+              <figcaption>Find Shell in the superuser list.</figcaption>
+            </figure>
+            <figure class="media phone">
+              <img src="../assets/images/kernelsu-shell-profile.png" alt="KernelSU Shell App Profile with the superuser toggle enabled" loading="lazy">
+              <figcaption>Turn on the superuser toggle for Shell.</figcaption>
+            </figure>
+          </div>
+
+          <div class="output-card">
+            <div class="card-head readonly">
+              <span>Successful run</span>
+              <span>read-only</span>
+            </div>
+            <pre class="log-output"><code><span class="log-line"><span class="log-prefix log-info">[*]</span> kernel: 6.6.118-android15-8-g2e6b9c3812c5-ab15114928-4k</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> offsets matched: 6.6.118-android15-8-g2e6b9c3812c5-ab15114928-4k</span>
+<span class="log-omit" aria-label="some log lines omitted"><span></span><span></span><span></span></span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> SELinux DISABLED</span>
+<span class="log-omit" aria-label="some log lines omitted"><span></span><span></span><span></span></span>
+<span class="log-line"><span class="log-prefix log-info">[*]</span> child uid = 0</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> child is root!</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> root shell pid=11604 uid=0</span>
+<span class="log-line"><span class="log-prefix log-info">[*]</span> waiting for su...</span>
+<span class="log-callout">Open the KernelSU app and grant ROOT to Shell</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> su ready, fixing SELinux policy</span>
+<span class="log-line"><span class="log-prefix log-ok">[+]</span> load_policy done</span></code></pre>
+          </div>
+          <p>
+            Once the key lines above show up, the GhostLock run is done.
+          </p>
+          <figure class="media phone solo">
+            <img src="../assets/images/kernelsu-home.png" alt="KernelSU home screen showing OnePlus Pad 3 details and Jailbreak mode" loading="lazy">
+            <figcaption>The KernelSU app after a successful jailbreak.</figcaption>
+          </figure>
+        </section>
+
+        <section id="backup" class="section">
+          <p class="step-label">04 / Backup</p>
+          <h2>Dump the current OCDT if you need to</h2>
+          <p>
+            If you are in <a href="#case-a">case A</a> and have no OCDT backup, dump the OCDT from the device first.
+            In <a href="#case-b">case B</a> this step cannot solve the problem — you have to use the OCDT file you
+            backed up earlier.
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>Command</span>
+              <button class="copy-button" type="button">Copy</button>
+            </div>
+            <pre><code>adb shell su -c dd if=/dev/block/bootdevice/by-name/ocdt of=/sdcard/ocdt.img
+adb pull /sdcard/ocdt.img</code></pre>
+          </div>
+          <div class="terminal-window" aria-label="OCDT dump example">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>Command Prompt</span>
+              <span class="readonly-label">read-only</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">C:\&gt;</span> adb shell su -c dd if=/dev/block/bootdevice/by-name/ocdt of=/sdcard/ocdt.img
+256+0 records in
+256+0 records out
+131072 bytes (128 K) copied, 0.006 s, 21 M/s
+
+<span class="prompt">C:\&gt;</span> adb pull /sdcard/ocdt.img
+/sdcard/ocdt.img: 1 file pulled, 0 skipped. 17.0 MB/s (131072 bytes in 0.007s)
+
+<span class="prompt">C:\&gt;</span></code></pre>
+          </div>
+          <p>
+            Check that <code>ocdt.img</code> was copied to the PC. If the file is not 128 KB, or <code>dd</code>
+            failed, do not move on to the next step.
+          </p>
+        </section>
+
+        <section id="ocdt" class="section">
+          <p class="step-label">05 / Edit</p>
+          <h2>Edit the OCDT and write it back</h2>
+          <p>
+            <a href="https://hexed.it/">hexed.it</a> works fine as a hex editor. Open the <code>ocdt.img</code> you
+            backed up and change the bytes shown below. On a OnePlus Pad 2 Pro, <code>93 62 B3</code> becomes
+            <code>7F 8E 5F</code>. The values may differ on an OPPO Pad 4 Pro, but the offset is very likely the same.
+          </p>
+          <div class="hex-panel">
+            <div>
+              <span class="hex-label">Before</span>
+              <code>93 62 B3</code>
+            </div>
+            <div>
+              <span class="hex-label">After</span>
+              <code>7F 8E 5F</code>
+            </div>
+          </div>
+          <figure class="media wide ocdt-compare">
+            <img src="../assets/images/hexed-ocdt-before-after.png" alt="hexed.it before and after view of the OCDT bytes changed from 93 62 B3 to 7F 8E 5F" loading="lazy">
+            <figcaption>The screenshot is hexed.it. Change only the three highlighted bytes and save.</figcaption>
+          </figure>
+          <p>
+            Rename the saved file to <code>ocdt_new.img</code> and keep it in the same folder as the original
+            <code>ocdt.img</code>. Then copy it to the device and write it to the OCDT partition:
+          </p>
+          <div class="command-card">
+            <div class="card-head">
+              <span>Command</span>
+              <button class="copy-button" type="button">Copy</button>
+            </div>
+            <pre><code>adb push ocdt_new.img /sdcard/
+adb shell su -c dd if=/sdcard/ocdt_new.img of=/dev/block/bootdevice/by-name/ocdt
+adb shell su -c reboot</code></pre>
+          </div>
+          <div class="terminal-window" aria-label="OCDT write example">
+            <div class="terminal-titlebar">
+              <div class="terminal-controls" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>Command Prompt</span>
+              <span class="readonly-label">read-only</span>
+            </div>
+            <pre class="terminal-body"><code><span class="prompt">C:\&gt;</span> adb push ocdt_new.img /sdcard/
+ocdt_new.img: 1 file pushed
+
+<span class="prompt">C:\&gt;</span> adb shell su -c dd if=/sdcard/ocdt_new.img of=/dev/block/bootdevice/by-name/ocdt
+256+0 records in
+256+0 records out
+131072 bytes copied
+
+<span class="prompt">C:\&gt;</span> adb shell su -c reboot</code></pre>
+          </div>
+          <p>
+            Seeing <code>records out</code> and the copied byte count means the write command completed.
+          </p>
+        </section>
+
+        <section id="check" class="section">
+          <p class="step-label">06 / Check</p>
+          <h2>Check pen pairing after the reboot</h2>
+          <p>
+            When the reboot finishes, check that pen pairing works on the OnePlus Pad 3. If you had been forcing the
+            connection through nRF Connect, you may have to delete the old Bluetooth pairing and pair again.
+          </p>
+          <p>
+            If the recovery went as intended, the jailbreak is already gone after the reboot, so the KernelSU app can
+            be uninstalled.
+          </p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>This page was written for the recovery work needed after converting an OPPO Pad 4 Pro / OnePlus Pad 2 Pro to a OnePlus Pad 3. Verify every file and command against your own device and your own backup.</p>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

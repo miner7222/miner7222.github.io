@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Unroot a Device · LTBox Wiki</title>
+  <meta name="description" content="Restore the stock boot image that LTBox backed up before rooting, and recover if the device will not boot.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/en/unroot-a-device.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/unroot-a-device.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/unroot-a-device.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/unroot-a-device.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Site">
+      <a class="brand" href="../../en/index.html" aria-label="Go to the home page">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../en/index.html">Posts</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>Language</span>
+          <select class="lang-select" aria-label="Language">
+            <option value="../ko/unroot-a-device.html">한국어</option>
+            <option value="unroot-a-device.html" selected>English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Pages">
+      <p class="sidebar-title">LTBox Wiki</p>
+      <nav class="docs-nav">
+        <a href="index.html">Home</a>
+        <a href="connecting-a-device.html">Connecting a Device</a>
+        <a href="install-same-region-firmware.html">Install Same Region Firmware</a>
+        <a href="install-other-region-firmware.html">Install Other Region Firmware</a>
+        <a href="root-a-device.html">Root a Device</a>
+        <a class="is-current" aria-current="page" href="unroot-a-device.html">Unroot a Device</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="troubleshooting.html">Troubleshooting</a>
+      </nav>
+      <p class="sidebar-title">Links</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">Repository</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">Latest release</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/index.html">Home</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">Unroot a Device</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>Unroot a Device</h1>
+        <p class="lead"><strong>Unroot</strong> restores the stock boot image that LTBox backed up before rooting. Connect the tablet (USB debugging or Bootloader mode — see <a href="connecting-a-device.html">Connecting a Device</a>), then click <strong>Unroot Device</strong> in the sidebar and follow the wizard.</p>
+        <section class="section">
+          <p class="step-label">01 / Method</p>
+          <h2 id="restore-method">Restore method</h2>
+          <p>Choose the method you used to root the device:</p>
+          <ul>
+            <li><strong>Magisk / LKM</strong> — restores the <code>init_boot</code> and <code>vbmeta</code> partition (Magisk, or any KernelSU-family root in LKM mode).</li>
+            <li><strong>APatch / GKI</strong> — restores the <code>boot</code> partition (APatch / FolkPatch, or KernelSU-family root in GKI mode).</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <p class="step-label">02 / Folder</p>
+          <h2 id="backup-folder">Backup folder</h2>
+          <p>
+            Select the folder with the images to restore. Pick the <code>backup_init_boot</code> /
+            <code>backup_boot</code> folder LTBox saved during rooting rather than the original firmware images — see
+            <a href="root-a-device.html#keep-your-backup">Keep your backup</a> for why this matters. The folder must
+            contain <code>init_boot.img</code> (or <code>boot.img</code>) and <code>vbmeta.img</code>.
+          </p>
+        </section>
+
+        <section class="section">
+          <p class="step-label">03 / Loader</p>
+          <h2 id="edl-loader">EDL loader</h2>
+          <p>Same loader as rooting — see <a href="root-a-device.html#edl-loader">EDL loader</a>.</p>
+        </section>
+
+        <section class="section">
+          <p class="step-label">04 / Start</p>
+          <h2 id="start">Start</h2>
+          <p>
+            Review the <strong>Confirm</strong> screen, then press <strong>Start</strong>. The device enters EDL, the
+            files you selected are flashed, and it reboots into the system.
+          </p>
+        </section>
+
+        <section class="section">
+          <p class="step-label">05 / Recovery</p>
+          <h2 id="wont-boot">If the device won't boot</h2>
+          <p>
+            If the device fails to boot after unrooting, first double-check that you selected the correct backup files.
+            If that doesn't fix it, reflash the entire firmware with <strong>Keep Data</strong> — see
+            <a href="install-same-region-firmware.html">Install Same Region Firmware</a> or
+            <a href="install-other-region-firmware.html">Install Other Region Firmware</a>.
+          </p>
+        </section>
+      </article>
+      <nav class="pager" aria-label="Pagination">
+        <a class="pager-prev" href="root-a-device.html"><span>Previous</span><strong>Root a Device</strong></a>
+        <a class="pager-next" href="how-it-works.html"><span>Next</span><strong>How It Works</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#restore-method">Restore method</a>
+      <a href="#backup-folder">Backup folder</a>
+      <a href="#edl-loader">EDL loader</a>
+      <a href="#start">Start</a>
+      <a href="#wont-boot">If the device won't boot</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

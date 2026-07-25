@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>동작 원리 · LTBox 위키</title>
+  <meta name="description" content="AOSP 테스트 키, 리전 변환, 루팅, 안티 롤백 우회, EDL 플래싱 파이프라인 등 LTBox의 동작 원리를 설명한다.">
+  <link rel="canonical" href="https://miner7222.github.io/ltbox/ko/how-it-works.html">
+  <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/how-it-works.html">
+  <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/how-it-works.html">
+  <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/how-it-works.html">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="docs">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="사이트 이동">
+      <a class="brand" href="../../index.html" aria-label="메인으로 이동">
+        <span class="brand-mark">M</span>
+        <span>miner7222.github.io</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="../../index.html">글</a>
+          <a class="is-current" aria-current="true" href="index.html">LTBox</a>
+        </div>
+        <label class="language-picker">
+          <span>언어</span>
+          <select class="lang-select" aria-label="언어 선택">
+            <option value="how-it-works.html" selected>한국어</option>
+            <option value="../en/how-it-works.html">English</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="페이지">
+      <p class="sidebar-title">LTBox 위키</p>
+      <nav class="docs-nav">
+        <a href="index.html">홈</a>
+        <a href="connecting-a-device.html">기기 연결</a>
+        <a href="install-same-region-firmware.html">같은 리전 펌웨어 설치</a>
+        <a href="install-other-region-firmware.html">다른 리전 펌웨어 설치</a>
+        <a href="root-a-device.html">기기 루팅</a>
+        <a href="unroot-a-device.html">루팅 해제</a>
+        <a class="is-current" aria-current="page" href="how-it-works.html">동작 원리</a>
+        <a href="troubleshooting.html">문제 해결</a>
+      </nav>
+      <p class="sidebar-title">링크</p>
+      <nav class="docs-nav is-secondary">
+        <a href="https://github.com/miner7222/LTBox">저장소</a>
+        <a href="https://github.com/miner7222/LTBox/releases/latest">최신 릴리스</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="docs-main">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../../index.html">홈</a>
+        <a href="index.html">LTBox</a>
+        <span aria-current="page">동작 원리</span>
+      </nav>
+      <article class="article doc-article">
+        <h1>동작 원리</h1>
+        <p class="lead">이 문서는 LTBox의 기술적인 배경을 조금 더 자세히 설명한다. 도구를 쓰는 데 반드시 읽어야 하는 것은 아니지만, 각 작업에서 무슨 일이 일어나는지 이해하는 데 도움이 된다.</p>
+        <section class="section">
+          <h2 id="test-key">핵심: 신뢰되는 테스트 키</h2>
+          <p>
+            Android Verified Boot(AVB)는 부팅 체인을 보호한다. 서명된 이미지(<code>vbmeta</code>, <code>boot</code>,
+            <code>vendor_boot</code> 등)에는 각각 서명이 들어 있고, 부트로더는 그 서명이 자신이 신뢰하는 공개 키와
+            일치할 때만 이미지를 실행한다. 잠긴 기기에서 수정된 이미지를 플래싱할 수 없는 이유가 이것이다.
+          </p>
+          <p>
+            문제가 되는 Lenovo 태블릿들은 AVB 신뢰 루트로 <strong>AOSP 테스트 키</strong>를 신뢰하는 부트로더(ABL)를
+            탑재하고 있다. 이 키 쌍은 비밀이 아니다. 대응하는 개인 키가 공개된 AOSP 소스 트리
+            (<code>external/avb/test/data/testkey_rsa4096.pem</code>)에 그대로 들어 있기 때문이다. 개인 키가 공개되어
+            있으므로 누구나 잠긴 부트로더가 진짜라고 받아들이는 이미지에 서명할 수 있다.
+          </p>
+          <p>
+            LTBox는 이 사실 하나에 기반한다. 이미지를 수정한 뒤에는 잠긴 부트로더가 결과물을 계속 신뢰하도록 AVB
+            메타데이터를 다시 만든다. <code>vbmeta</code>와 서명된 부트 이미지는 AOSP 테스트 키로 다시 서명하고,
+            해시만 있는 이미지(<code>vendor_boot</code> 등)에는 새 AVB 해시 푸터를 붙인다. LTBox는
+            <code>avbtool-rs</code>에 내장된 테스트 키 사양(<code>testkey_rsa2048</code> /
+            <code>testkey_rsa4096</code>)을 쓰므로 외부 키 파일이 필요 없다.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="region-conversion">리전 변환</h2>
+          <p>
+            Lenovo는 같은 하드웨어를 중국(<strong>PRC</strong>) 모델과 글로벌(<strong>ROW</strong>) 모델로 판매한다. 두
+            빌드는 <code>vendor_boot.img</code> 안에 저장된 리전 표시자에서 차이가 난다.
+          </p>
+          <p>LTBox는 다음과 같이 리전을 변환한다.</p>
+          <ol>
+            <li><strong>표시자를 찾는다.</strong> <code>vendor_boot.img</code>에서 리전 태그 <code>.PRC</code> / <code>IPRC</code>(중국) 또는 <code>.ROW</code> / <code>IROW</code>(글로벌)를 스캔해 이미지의 현재 리전을 판별한다. 이미 목표 리전과 같으면 아무것도 바꾸지 않는다.</li>
+            <li><strong>바이트를 패치한다.</strong> 표시자를 목표 리전으로 바꾼다(예: <code>.PRC</code> → <code>.ROW</code>).</li>
+            <li><strong><code>vendor_boot</code> 해시를 다시 계산한다.</strong> 바이트가 바뀌면 원래 AVB 해시가 깨지므로, 패치된 이미지의 AVB 해시 푸터를 다시 계산한다.</li>
+            <li><strong><code>vbmeta</code>를 다시 만든다.</strong> <code>vbmeta.img</code>는 다른 파티션의 해시를 담고 있으므로 함께 다시 만들어야 한다. LTBox는 원래 <code>vbmeta</code>의 디스크립터를 유지하고 <code>vendor_boot</code>에 해당하는 값만 패치된 이미지의 값으로 교체한 뒤, 테스트 키로 <code>vbmeta</code>에 다시 서명한다.</li>
+          </ol>
+          <p>
+            그 결과 부트로더가 계속 받아들이는, 새 리전용 <code>vendor_boot.img</code> + <code>vbmeta.img</code> 쌍이
+            만들어진다.
+          </p>
+          <p>
+            v3.1.4부터는 대상 펌웨어에서는 테스트 키 ABL 취약점이 이미 수정되었지만 기기에 설치된 펌웨어에서는 아직
+            수정되지 않은 경우에도 동작한다. LTBox는 기기의 현재 <code>abl</code>을 백업하고, 리전을 변환하고, 필요한 AVB
+            체인 파티션만 AOSP 테스트 키로 다시 서명한 뒤 펌웨어를 플래싱하고, 다시 서명한 파티션을 덮어쓴 다음 백업해 둔
+            <code>abl</code>을 복원한다. 기기는 테스트 키를 신뢰하는 부트로더를 유지하므로, 변환된 펌웨어도 잠긴 기기에서
+            부팅할 수 있다.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="rooting">루팅</h2>
+          <p>
+            루팅은 부트 이미지에 루트 제공자를 주입하고 다시 서명하는 작업이다. LTBox는 제공자마다 알맞은 이미지와 방식을
+            고른다.
+          </p>
+          <ul>
+            <li><strong>KernelSU / KernelSU Next / SukiSU / ReSukiSU</strong> — LKM(로더블 커널 모듈) 방식을 쓴다. LTBox는 <code>init_boot.img</code>를 패치해 램디스크의 <code>init</code> 바이너리를 KernelSU 부트스트랩으로 교체하고, 순정 커널이 부팅 시 로드하도록 <code>kernelsu.ko</code> 모듈을 배치한다.</li>
+            <li><strong>Magisk(및 포크)</strong> — LTBox가 Magisk APK에서 패치 페이로드를 추출해 <code>init_boot.img</code>에 적용한다. Magisk 앱이 기기에서 부트 이미지를 패치하는 방식과 같다.</li>
+            <li><strong>APatch / FolkPatch</strong> — 커널 자체를 패치한다. LTBox는 <code>boot.img</code>에서 커널을 추출해 <code>kptools</code>로 패치하고(슈퍼키와 커널 패치 모듈 추가), 다시 패킹한다.</li>
+          </ul>
+          <p>
+            KernelSU 계열에는 선택적인 <strong>GKI 모드</strong>도 있다. LKM 램디스크 경로 대신, 사용자가 제공하는 커널
+            패키지(AnyKernel3 zip)로 <code>boot.img</code>의 커널을 교체한다.
+          </p>
+          <p>
+            패치가 끝나면 이미지를 다시 패킹하고 AVB 테스트 키로 다시 서명한다. 부트로더가 그 서명을 신뢰하므로 기기는
+            수정된 이미지로 부팅한다. <strong>Unroot</strong>는 루팅 전에 LTBox가 백업해 둔 순정 부트 이미지를 그대로
+            되돌린다.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="anti-rollback">안티 롤백 우회</h2>
+          <p>
+            AVB에는 롤백 인덱스도 있다. 값이 올라가기만 하는 숫자로, 부트로더는 기기가 이미 커밋한 값보다 낮은 롤백
+            인덱스를 가진 이미지의 부팅을 거부한다. 다운그레이드를 막는 것이 바로 이 장치다.
+          </p>
+          <p>LTBox는 다음과 같이 처리한다.</p>
+          <ol>
+            <li><strong>기기 값을 읽는다.</strong> Fastboot의 <code>stored_rollback_index</code> 값들을 읽어 순정이 아닌 값 중 가장 큰 값(<code>max(v &gt; 1)</code>)을 취한다. 보고된 값이 모두 순정(<code>0</code> / <code>1</code>)이면 순정이 아닌 인덱스가 없다는 뜻이므로 패치가 필요 없다.</li>
+            <li>
+              <p><strong>비교하고 패치한다.</strong> 펌웨어의 롤백 인덱스를 기기 값과 비교한다. Confirm 화면에 표시되는 세 가지 모드가 있다.</p>
+              <ul>
+                <li><strong>Modify</strong> — 대상 이미지를 항상 기기의 인덱스로 갱신한다.</li>
+                <li><strong>Auto</strong> — 펌웨어 인덱스가 기기 인덱스보다 낮을 때만 갱신한다. 그대로 두면 거부되는 경우다.</li>
+                <li><strong>Ignore</strong> — 롤백 인덱스를 그대로 둔다.</li>
+              </ul>
+            </li>
+            <li><strong>갱신한다.</strong> 패치가 필요하면 체인으로 연결된 이미지들을 기기와 일치하는 롤백 인덱스로 다시 서명하거나 새 해시 푸터를 붙인다. 그러면 부트로더가 더 이상 그 이미지를 "예전" 빌드로 보지 않는다.</li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h2 id="flashing-pipeline">플래싱 파이프라인</h2>
+          <p>
+            기기에 대한 모든 쓰기는 Qualcomm <strong>EDL</strong>(Emergency Download, 9008이라고도 한다) 모드를 거친다.
+            전체 플래싱은 다음 단계로 진행된다.
+          </p>
+          <ol>
+            <li><strong>EDL 진입.</strong> LTBox가 현재 상태에서 기기를 EDL로 보낸다. ADB나 Fastboot에서 EDL로 재부팅하거나, 사용자가 직접 EDL로 진입할 때까지 기다린다.</li>
+            <li><strong>프로그래머 업로드.</strong> EDL에서 기기는 Qualcomm <strong>Sahara</strong> 프로토콜로 통신한다. LTBox는 펌웨어의 프로그래머(<code>xbl_s_devprg</code>/<code>prog_firehose</code> 로더)를 기기 메모리에 업로드한다.</li>
+            <li><strong>파티션 읽기·쓰기.</strong> 이후 프로그래머는 <strong>Firehose</strong> 프로토콜로 통신하고, LTBox는 이를 통해 이름이나 LUN 기준으로 파티션을 지우고 쓰고 읽는다.</li>
+            <li><strong>리셋.</strong> 플래싱이 끝나면 LTBox가 기기를 리셋해 새 펌웨어로 부팅시킨다.</li>
+          </ol>
+          <p>
+            LTBox가 AVB 메타데이터를 다시 만들기 때문에(해시 푸터 재계산과 신뢰되는 테스트 키로의 <code>vbmeta</code>
+            서명), 잠긴 부트로더에서 파티션이 바뀌었는데도 기기는 정상적으로 부팅한다.
+          </p>
+        </section>
+      </article>
+      <nav class="pager" aria-label="페이지 이동">
+        <a class="pager-prev" href="unroot-a-device.html"><span>이전</span><strong>루팅 해제</strong></a>
+        <a class="pager-next" href="troubleshooting.html"><span>다음</span><strong>문제 해결</strong></a>
+      </nav>
+    </main>
+
+    <aside class="toc doc-toc" aria-label="이 페이지의 목차">
+      <p>이 페이지의 목차</p>
+      <a href="#test-key">핵심: 신뢰되는 테스트 키</a>
+      <a href="#region-conversion">리전 변환</a>
+      <a href="#rooting">루팅</a>
+      <a href="#anti-rollback">안티 롤백 우회</a>
+      <a href="#flashing-pipeline">플래싱 파이프라인</a>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>개인 문서 사이트다. LTBox 문서는 <a href="https://github.com/miner7222/LTBox/wiki">프로젝트 위키</a>를 옮긴 것이며, 잠긴 기기의 부팅 체인을 건드리는 작업이므로 플래싱 전에 각 문서의 경고를 먼저 읽을 것.</p>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
