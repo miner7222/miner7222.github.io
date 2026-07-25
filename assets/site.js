@@ -1,6 +1,18 @@
 const LABELS = {
-  ko: { copy: "복사", copied: "복사됨", failed: "실패", anchor: "이 섹션 링크" },
-  en: { copy: "Copy", copied: "Copied", failed: "Failed", anchor: "Link to this section" },
+  ko: {
+    copy: "복사",
+    copied: "복사됨",
+    failed: "실패",
+    copyLink: "이 섹션 링크 복사",
+    linkCopied: "링크 복사됨",
+  },
+  en: {
+    copy: "Copy",
+    copied: "Copied",
+    failed: "Failed",
+    copyLink: "Copy link to this section",
+    linkCopied: "Link copied",
+  },
 };
 
 const labels = LABELS[document.documentElement.lang] ?? LABELS.en;
@@ -9,8 +21,13 @@ const labels = LABELS[document.documentElement.lang] ?? LABELS.en;
 
 async function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(text);
-    return;
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Rejected when the document is not focused, or the permission is denied.
+      // Fall through to the legacy path rather than reporting failure outright.
+    }
   }
 
   const textarea = document.createElement("textarea");
@@ -71,15 +88,54 @@ document.querySelectorAll(".theme-toggle").forEach((button) => {
   });
 });
 
-/* Section anchors ------------------------------------------------------- */
+/* Section link buttons -------------------------------------------------- */
 
-document.querySelectorAll(".doc-article .section h2[id]").forEach((heading) => {
-  const anchor = document.createElement("a");
-  anchor.className = "heading-anchor";
-  anchor.href = `#${heading.id}`;
-  anchor.textContent = "#";
-  anchor.setAttribute("aria-label", labels.anchor);
-  heading.prepend(anchor);
+const LINK_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M7.775 3.275a.75.75 0 0 0 1.06 1.06l1.25-1.25a2 2 0 1 1 2.83 2.83l-2.5 2.5a2 2 0 0 1-2.83 0 .75.75 0 0 0-1.06 1.06 3.5 3.5 0 0 0 4.95 0l2.5-2.5a3.5 3.5 0 0 0-4.95-4.95l-1.25 1.25Zm-4.69 9.64a2 2 0 0 1 0-2.83l2.5-2.5a2 2 0 0 1 2.83 0 .75.75 0 0 0 1.06-1.06 3.5 3.5 0 0 0-4.95 0l-2.5 2.5a3.5 3.5 0 0 0 4.95 4.95l1.25-1.25a.75.75 0 0 0-1.06-1.06l-1.25 1.25a2 2 0 0 1-2.83 0Z"/></svg>';
+
+const CHECK_ICON =
+  '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>';
+
+// Prefer the canonical URL so a copied link is the public one regardless of how
+// this page was reached (localhost, a directory URL, an existing fragment).
+const pageUrl =
+  document.querySelector('link[rel="canonical"]')?.href ??
+  window.location.href.split("#")[0];
+
+document.querySelectorAll(".article .section h2").forEach((heading) => {
+  // Docs pages put the id on the heading; standalone posts put it on the section.
+  const id = heading.id || heading.closest(".section")?.id;
+  if (!id) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "heading-copy";
+  button.innerHTML = LINK_ICON;
+  button.title = labels.copyLink;
+  button.setAttribute("aria-label", labels.copyLink);
+
+  let reset;
+  button.addEventListener("click", async () => {
+    window.clearTimeout(reset);
+    try {
+      await copyText(`${pageUrl}#${id}`);
+      button.innerHTML = CHECK_ICON;
+      button.classList.add("is-copied");
+      button.title = labels.linkCopied;
+      button.setAttribute("aria-label", labels.linkCopied);
+    } catch {
+      button.title = labels.failed;
+      button.setAttribute("aria-label", labels.failed);
+    }
+    reset = window.setTimeout(() => {
+      button.innerHTML = LINK_ICON;
+      button.classList.remove("is-copied");
+      button.title = labels.copyLink;
+      button.setAttribute("aria-label", labels.copyLink);
+    }, 1600);
+  });
+
+  heading.append(button);
 });
 
 /* Table of contents ----------------------------------------------------- */

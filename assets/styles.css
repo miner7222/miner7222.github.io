@@ -1061,19 +1061,40 @@ pre code {
   scroll-margin-top: 84px;
 }
 
-.heading-anchor {
-  position: absolute;
-  left: -0.85em;
-  padding-right: 0.2em;
+/* Always rendered rather than revealed on hover: a transparent node is dropped
+   from the accessibility tree, and there is no hover on a touch screen. */
+.heading-copy {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  place-content: center;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
   color: var(--fg-subtle);
-  font-weight: 400;
-  opacity: 0;
-  text-decoration: none;
+  cursor: pointer;
+  vertical-align: middle;
 }
 
-h2:hover > .heading-anchor,
-.heading-anchor:focus-visible {
-  opacity: 1;
+.heading-copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.heading-copy:hover {
+  border-color: var(--border);
+  background: var(--canvas-subtle);
+  color: var(--accent);
+}
+
+.heading-copy.is-copied,
+.heading-copy.is-copied:hover {
+  border-color: transparent;
+  background: none;
+  color: var(--marker);
 }
 
 .doc-article ul,
@@ -1350,10 +1371,6 @@ blockquote {
   .case-card,
   .callout {
     padding: 12px;
-  }
-
-  .heading-anchor {
-    display: none;
   }
 }
 
