@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>Connecting a Device · LTBox Wiki</title>
   <meta name="description" content="Install the Qualcomm USB drivers, enable USB debugging, and confirm that LTBox sees your Lenovo tablet.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
@@ -11,6 +11,14 @@
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/connecting-a-device.html">
   <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "dark" || stored === "light") {
+        document.documentElement.dataset.theme = stored;
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body class="docs">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,13 +33,11 @@
           <a href="../../en/index.html">Posts</a>
           <a class="is-current" aria-current="true" href="index.html">LTBox</a>
         </div>
-        <label class="language-picker">
-          <span>Language</span>
-          <select class="lang-select" aria-label="Language">
-            <option value="../ko/connecting-a-device.html">한국어</option>
-            <option value="connecting-a-device.html" selected>English</option>
-          </select>
-        </label>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="connecting-a-device.html" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../ko/connecting-a-device.html" hreflang="ko" lang="ko">한국어</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="icon-light" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06M12.95 12.95l-1.06-1.06M4.11 4.11 3.05 3.05"/></svg><svg class="icon-dark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
       </div>
     </nav>
   </header>
@@ -75,7 +81,7 @@
             selected driver is missing, the dashboard shows a driver banner.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd" alt="LTBox dashboard showing the missing Qualcomm USB driver banner" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd" alt="LTBox dashboard showing the missing Qualcomm USB driver banner" loading="lazy">
             <figcaption>The driver banner appears when the selected driver is not installed.</figcaption>
           </figure>
           <ol>
@@ -94,7 +100,7 @@
             <li>When the <strong>Allow USB debugging</strong> pop-up appears on the tablet, tap <strong>Allow</strong>.</li>
           </ol>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/d7738508-882b-4d62-87b4-02ef94559ff6" alt="Allow USB debugging prompt on the tablet" loading="lazy">
+            <img width="2944" height="1840" src="https://github.com/user-attachments/assets/d7738508-882b-4d62-87b4-02ef94559ff6" alt="Allow USB debugging prompt on the tablet" loading="lazy">
             <figcaption>Accept the USB debugging prompt on the tablet.</figcaption>
           </figure>
           <h3>If you see an adb server conflict</h3>
@@ -105,7 +111,7 @@
             can take over the USB connection.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553" alt="LTBox dashboard showing the external adb server warning and the Kill Server button" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553" alt="LTBox dashboard showing the external adb server warning and the Kill Server button" loading="lazy">
             <figcaption>Kill the external adb server from the dashboard.</figcaption>
           </figure>
         </section>
@@ -118,7 +124,7 @@
             device is connected.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="LTBox dashboard listing model, RAM, storage, slot, anti-rollback and firmware" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="LTBox dashboard listing model, RAM, storage, slot, anti-rollback and firmware" loading="lazy">
             <figcaption>Device information means LTBox is connected.</figcaption>
           </figure>
           <p>

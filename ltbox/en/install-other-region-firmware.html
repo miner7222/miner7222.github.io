@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>Install Other Region Firmware · LTBox Wiki</title>
   <meta name="description" content="Convert a Lenovo tablet between the PRC and ROW regions with the LTBox Flash Firmware wizard.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
@@ -11,6 +11,14 @@
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/install-other-region-firmware.html">
   <link rel="alternate" hreflang="x-default" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "dark" || stored === "light") {
+        document.documentElement.dataset.theme = stored;
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body class="docs">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,13 +33,11 @@
           <a href="../../en/index.html">Posts</a>
           <a class="is-current" aria-current="true" href="index.html">LTBox</a>
         </div>
-        <label class="language-picker">
-          <span>Language</span>
-          <select class="lang-select" aria-label="Language">
-            <option value="../ko/install-other-region-firmware.html">한국어</option>
-            <option value="install-other-region-firmware.html" selected>English</option>
-          </select>
-        </label>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="install-other-region-firmware.html" hreflang="en" lang="en" aria-current="true">English</a>
+          <a href="../ko/install-other-region-firmware.html" hreflang="ko" lang="ko">한국어</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="icon-light" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3.25"/><path d="M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06M12.95 12.95l-1.06-1.06M4.11 4.11 3.05 3.05"/></svg><svg class="icon-dark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z"/></svg></button>
       </div>
     </nav>
   </header>
@@ -80,7 +86,7 @@
             installed. In this example it is <strong>PRC</strong>.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/4eedd79b-de16-4433-aef6-cd5ac714d9ef" alt="Select Device Region step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/4eedd79b-de16-4433-aef6-cd5ac714d9ef" alt="Select Device Region step in the LTBox wizard" loading="lazy">
             <figcaption>Select the device's original region.</figcaption>
           </figure>
         </section>
@@ -93,7 +99,7 @@
             so choose <strong>Install other region firmware</strong>.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/71e7fe22-0375-48d1-a613-fd1205c695b7" alt="Select Flash Target step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/71e7fe22-0375-48d1-a613-fd1205c695b7" alt="Select Flash Target step in the LTBox wizard" loading="lazy">
             <figcaption>Different regions, so pick the other-region target.</figcaption>
           </figure>
         </section>
@@ -107,7 +113,7 @@
             installed and you are only reinstalling or updating it, <strong>Keep Data</strong> is fine.)
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/d69f6fe7-2a47-4f34-a076-c657f9617772" alt="Select Data Mode step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/d69f6fe7-2a47-4f34-a076-c657f9617772" alt="Select Data Mode step in the LTBox wizard" loading="lazy">
             <figcaption>Region change requires Wipe Data.</figcaption>
           </figure>
         </section>
@@ -120,7 +126,7 @@
             you live. This mainly controls which Wi-Fi channels are allowed. It does not change much else.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/85c6ecef-e108-4c01-8a89-f52755fe5bb4" alt="Select Country Code step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/85c6ecef-e108-4c01-8a89-f52755fe5bb4" alt="Select Country Code step in the LTBox wizard" loading="lazy">
             <figcaption>The country code mostly affects allowed Wi-Fi channels.</figcaption>
           </figure>
         </section>
@@ -133,7 +139,7 @@
             <code>TB520FU_ROW_OPEN_USER_Q00002.0_W_ZUI_17.5.10.096_ST_251127\image</code> folder.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/905890cf-147e-43a7-a744-fd17ca5ee069" alt="Select Firmware Folder step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/905890cf-147e-43a7-a744-fd17ca5ee069" alt="Select Firmware Folder step in the LTBox wizard" loading="lazy">
             <figcaption>Point LTBox at the folder holding the firmware images.</figcaption>
           </figure>
         </section>
@@ -146,7 +152,7 @@
             several times as needed.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/278e5f90-a20c-4381-9bb6-4ceb93fb9ddc" alt="Confirm step in the LTBox wizard" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/278e5f90-a20c-4381-9bb6-4ceb93fb9ddc" alt="Confirm step in the LTBox wizard" loading="lazy">
             <figcaption>Review every option before starting.</figcaption>
           </figure>
         </section>
@@ -159,7 +165,7 @@
             to see more detailed progress.
           </p>
           <figure class="media">
-            <img src="https://github.com/user-attachments/assets/0d09406b-e68a-49c3-a3b5-fca9f4379625" alt="LTBox executing the flash steps" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/0d09406b-e68a-49c3-a3b5-fca9f4379625" alt="LTBox executing the flash steps" loading="lazy">
             <figcaption>Flashing partitions is the longest step.</figcaption>
           </figure>
         </section>
