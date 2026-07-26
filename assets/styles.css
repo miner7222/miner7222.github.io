@@ -816,6 +816,7 @@ pre code {
 
 .log-output code {
   padding: 16px;
+  white-space: normal;
 }
 
 .log-line {
@@ -853,7 +854,8 @@ pre code {
 }
 
 .log-callout {
-  display: inline-flex;
+  display: flex;
+  width: max-content;
   margin: 10px 0;
   padding: 7px 10px;
   border: 1px solid #58a6ff;
