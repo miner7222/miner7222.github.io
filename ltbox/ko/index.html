@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>LTBox 위키</title>
-  <meta name="description" content="LTBox는 최근 Lenovo Qualcomm 태블릿의 펌웨어를 플래싱하고 수정하는 도구다. 리전 변환, 부트로더 언락 없는 루팅, 안티 롤백 우회, EDL 접근을 지원한다.">
+  <meta name="description" content="LTBox는 최근 레노버 퀄컴 태블릿의 펌웨어를 플래싱하고 수정하는 도구다. 지역 변환, 부트로더 언락 없는 루팅, 롤백 보호 우회, EDL 접근을 지원한다.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/ko/index.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/index.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/index.html">
@@ -48,10 +48,10 @@
       <nav class="docs-nav">
         <a class="is-current" aria-current="page" href="index.html">홈</a>
         <a href="connecting-a-device.html">기기 연결</a>
-        <a href="install-same-region-firmware.html">같은 리전 펌웨어 설치</a>
-        <a href="install-other-region-firmware.html">다른 리전 펌웨어 설치</a>
+        <a href="install-same-region-firmware.html">같은 지역 펌웨어 설치</a>
+        <a href="install-other-region-firmware.html">다른 지역 펌웨어 설치</a>
         <a href="root-a-device.html">기기 루팅</a>
-        <a href="unroot-a-device.html">루팅 해제</a>
+        <a href="unroot-a-device.html">언루팅</a>
         <a href="how-it-works.html">동작 원리</a>
         <a href="troubleshooting.html">문제 해결</a>
       </nav>
@@ -70,7 +70,7 @@
       </nav>
       <article class="article doc-article">
         <h1>LTBox</h1>
-        <p class="lead">LTBox는 일부 Lenovo 태블릿의 펌웨어를 플래싱하고 수정하는 도구다. 펌웨어를 <strong>PRC</strong>(중국)와 <strong>ROW</strong>(글로벌) 리전 사이에서 바꾸고, 기기를 루팅하거나 루팅을 해제하고, 안티 롤백을 우회하고, EDL(9008) 모드로 파티션을 읽고 쓸 수 있다.</p>
+        <p class="lead">LTBox는 일부 레노버 태블릿의 펌웨어를 플래싱하고 수정하는 도구다. 펌웨어를 <strong>PRC</strong>(중국)와 <strong>ROW</strong>(글로벌) 지역 사이에서 바꾸고, 기기를 루팅하거나 언루팅하고, 롤백 보호를 우회하고, EDL(9008) 모드로 파티션을 읽고 쓸 수 있다.</p>
         <div class="callout is-danger">
           <strong>학습 목적으로만 사용할 것</strong>
           <p>
@@ -93,12 +93,12 @@
             <li>사이드바에서 작업을 고르고 마법사를 따라간다.</li>
           </ol>
           <div class="callout">
-            <strong>Qualcomm USB 드라이버</strong>
+            <strong>퀄컴 USB 드라이버</strong>
             <p>
-              LTBox는 Qualcomm USB 드라이버를 <strong>kernel</strong> 또는 <strong>userspace</strong> 중 하나로 쓸 수 있고,
-              <strong>Settings → Qualcomm USB driver</strong>에서 바꾼다. Windows 기본값은 <strong>kernel</strong> 드라이버로,
+              LTBox는 퀄컴 USB 드라이버를 <strong>kernel</strong> 또는 <strong>userspace</strong> 중 하나로 쓸 수 있고,
+              <strong>설정 → 퀄컴 USB 드라이버</strong>에서 바꾼다. Windows 기본값은 <strong>kernel</strong> 드라이버로,
               QFIL이 쓰는 것과 같은 드라이버이므로 두 도구를 재설치 없이 오갈 수 있다. 선택한 드라이버가 없으면 대시보드에
-              드라이버 배너가 뜬다. <strong>Install</strong>을 누르면 LTBox가 해당하는 서명된 릴리스
+              드라이버 배너가 뜬다. <strong>설치</strong>를 누르면 LTBox가 해당하는 서명된 릴리스
               (<a href="https://github.com/qualcomm/qcom-usb-kernel-drivers"><code>qcom-usb-kernel-drivers</code></a> 또는
               <a href="https://github.com/qualcomm/qcom-usb-userspace-drivers"><code>qcom-usb-userspace-drivers</code></a>)를
               내려받아 설치 프로그램을 실행한다. Windows UAC 창이 뜨면 허용한다. 설치 후 재부팅을 권장한다.
@@ -127,7 +127,7 @@
             </li>
             <li><a href="https://github.com/miner7222/LTBox/releases/latest">최신 릴리스</a>의 Linux tarball을 받아 압축을 푼다(<code>tar -xzf LTBox-linux_*.tar.gz</code>). <code>ltbox</code>의 실행 권한 비트는 그대로 유지된다.</li>
             <li>
-              <p>데스크톱 세션이 root 없이 Qualcomm 9008 / Lenovo USB 장치를 열 수 있도록 udev 규칙을 설치한다.</p>
+              <p>데스크톱 세션이 root 없이 퀄컴 9008 / 레노버 USB 장치를 열 수 있도록 udev 규칙을 설치한다.</p>
               <div class="command-card">
                 <div class="card-head">
                   <span>명령어</span>
@@ -158,9 +158,9 @@
             <strong>EDL 드라이버 모드(Linux)</strong>
             <p>
               위의 udev 규칙은 ADB 접근과 <strong>userspace</strong> EDL 경로를 담당한다. Debian 계열 배포판에서 LTBox는
-              <strong>kernel</strong> EDL 드라이버(Qualcomm의 <code>qud</code> 패키지)를 기본으로 쓰고, 대시보드 배너에서
+              <strong>kernel</strong> EDL 드라이버(퀄컴의 <code>qud</code> 패키지)를 기본으로 쓰고, 대시보드 배너에서
               <code>pkexec</code>로 설치하도록 안내한다. Debian 계열이 아니면 userspace를 유지한다. 모드는
-              <strong>Settings → Qualcomm USB driver</strong>에서 언제든 바꿀 수 있다.
+              <strong>설정 → 퀄컴 USB 드라이버</strong>에서 언제든 바꿀 수 있다.
             </p>
           </div>
         </section>
@@ -191,7 +191,7 @@
             </p>
           </div>
           <p>
-            macOS에서는 별도의 USB 드라이버 설정이 필요 없다. Qualcomm 9008(EDL)과 ADB 장치는 번들된 libusb로 직접
+            macOS에서는 별도의 USB 드라이버 설정이 필요 없다. 퀄컴 9008(EDL)과 ADB 장치는 번들된 libusb로 직접
             접근한다. 인식되지 않으면 USB를 다시 꽂는다.
           </p>
         </section>
@@ -204,19 +204,19 @@
               <span>드라이버를 설치하고 태블릿을 연결한다. 먼저 읽을 문서다.</span>
             </a>
             <a class="link-card" href="install-other-region-firmware.html">
-              <strong>다른 리전 펌웨어 설치</strong>
+              <strong>다른 지역 펌웨어 설치</strong>
               <span>중국 기기에 글로벌 펌웨어를 올리거나 그 반대로 한다.</span>
             </a>
             <a class="link-card" href="install-same-region-firmware.html">
-              <strong>같은 리전 펌웨어 설치</strong>
-              <span>기기 원래 리전의 펌웨어를 다시 설치하거나 복구한다.</span>
+              <strong>같은 지역 펌웨어 설치</strong>
+              <span>기기 원래 지역의 펌웨어를 다시 설치하거나 복구한다.</span>
             </a>
             <a class="link-card" href="root-a-device.html">
               <strong>기기 루팅</strong>
               <span>부트로더를 언락하지 않고 태블릿을 루팅한다.</span>
             </a>
             <a class="link-card" href="unroot-a-device.html">
-              <strong>루팅 해제</strong>
+              <strong>언루팅</strong>
               <span>루팅 때 만든 백업으로 순정 부트 이미지를 되돌린다.</span>
             </a>
           </div>
@@ -234,11 +234,11 @@
                 <tr><th>기기</th><th>ZUXOS</th><th>ZUI</th></tr>
               </thead>
               <tbody>
-                <tr><td>Legion Tab Y700 2nd Gen</td><td>전체 지원</td><td><code>17.0.339</code> 이하 †</td></tr>
+                <tr><td>Legion Tab Y700 2세대</td><td>전체 지원</td><td><code>17.0.339</code> 이하 †</td></tr>
                 <tr><td>Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI</td><td><code>1.5.04.428</code> 이하 †</td><td><code>17.5.04.059</code> 이하 †</td></tr>
                 <tr><td>Yoga Pad Pro AI / Yoga Tab Plus AI</td><td><code>1.5.10.186</code> 이하 †</td><td><code>17.5.10.096</code> 이하 †</td></tr>
-                <tr><td>Legion Tab Y700 3rd Gen</td><td><code>1.5.10.236</code> 이하 †</td><td><code>17.5.10.170</code> 이하 †</td></tr>
-                <tr><td>Legion Tab Y700 4th Gen</td><td><code>1.5.10.138</code> 이하 †</td><td>없음</td></tr>
+                <tr><td>Legion Tab Y700 3세대</td><td><code>1.5.10.236</code> 이하 †</td><td><code>17.5.10.170</code> 이하 †</td></tr>
+                <tr><td>Legion Tab Y700 4세대</td><td><code>1.5.10.138</code> 이하 †</td><td>없음</td></tr>
               </tbody>
             </table>
           </div>
@@ -256,7 +256,7 @@
                 <tr><th>기기</th><th>ZUXOS</th><th>ZUI</th></tr>
               </thead>
               <tbody>
-                <tr><td>Legion Tab Y700 5th Gen</td><td>전체 지원</td><td>전체 지원</td></tr>
+                <tr><td>Legion Tab Y700 5세대</td><td>전체 지원</td><td>전체 지원</td></tr>
               </tbody>
             </table>
           </div>
@@ -267,7 +267,7 @@
           <div class="link-cards">
             <a class="link-card" href="how-it-works.html">
               <strong>동작 원리</strong>
-              <span>리전 변환, 루팅, 안티 롤백 우회, EDL 플래싱의 바탕이 되는 기술.</span>
+              <span>지역 변환, 루팅, 롤백 보호 우회, EDL 플래싱의 바탕이 되는 기술.</span>
             </a>
             <a class="link-card" href="troubleshooting.html">
               <strong>문제 해결</strong>
@@ -301,10 +301,6 @@
       <a href="#links">링크</a>
     </aside>
   </div>
-
-  <footer class="site-footer">
-    <p>개인 문서 사이트다. LTBox 문서는 <a href="https://github.com/miner7222/LTBox/wiki">프로젝트 위키</a>를 옮긴 것이며, 잠긴 기기의 부팅 체인을 건드리는 작업이므로 플래싱 전에 각 문서의 경고를 먼저 읽을 것.</p>
-  </footer>
 
   <script src="../../assets/site.js"></script>
 </body>

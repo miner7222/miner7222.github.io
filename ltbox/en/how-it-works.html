@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>How It Works · LTBox Wiki</title>
-  <meta name="description" content="The AOSP test key, region conversion, rooting, anti-rollback bypass, and the EDL flashing pipeline behind LTBox.">
+  <meta name="description" content="The AOSP test key, region conversion, rooting, rollback protection bypass, and the EDL flashing pipeline behind LTBox.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/en/how-it-works.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/how-it-works.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/how-it-works.html">
@@ -137,13 +137,13 @@
           </p>
           <p>
             After patching, the image is repacked and re-signed with the AVB test key. The device boots the modified
-            image because the bootloader trusts that signature. <strong>Unroot</strong> simply restores the stock boot
-            image that LTBox backed up before rooting.
+            image because the bootloader trusts that signature. The <strong>Unroot Device</strong> action simply restores
+            the stock boot image that LTBox backed up before rooting.
           </p>
         </section>
 
         <section class="section">
-          <h2 id="anti-rollback">Anti-rollback bypass</h2>
+          <h2 id="anti-rollback">Rollback Protection Bypass</h2>
           <p>
             AVB also has a rollback index: a number that only goes up. The bootloader refuses to boot an image whose
             rollback index is lower than the value the device has already committed. This is what normally blocks
@@ -159,7 +159,7 @@
               <p><strong>Read the device floors.</strong> Where they come from depends on how the flash started:</p>
               <ul>
                 <li>Starting in <strong>EDL</strong>, LTBox dumps <code>boot</code> and <code>vbmeta_system</code> from both slots and takes the highest index for each location — the two slots can hold different images.</li>
-                <li>Over <strong>Fastboot</strong>, it classifies the <code>stored_rollback_index:N</code> entries: of the two relevant locations, the lower one is <code>vbmeta_system</code> and the higher one is <code>boot</code>.</li>
+                <li>In <strong>Bootloader mode</strong>, LTBox reads and classifies the <code>stored_rollback_index:N</code> entries. Of the two relevant locations, the lower one is <code>vbmeta_system</code> and the higher one is <code>boot</code>.</li>
               </ul>
               <p>When nothing non-stock is committed, the device has no floor and no patch is needed.</p>
             </li>
@@ -182,7 +182,7 @@
             mode. A full flash uses these steps:
           </p>
           <ol>
-            <li><strong>Enter EDL.</strong> LTBox gets the device into EDL from its current state — it reboots from ADB or Fastboot into EDL, or waits for you to enter EDL manually.</li>
+            <li><strong>Enter EDL.</strong> LTBox detects whether the device is already in EDL or connected through ADB or Bootloader mode. It leaves an EDL device as is, reboots the other two modes into EDL, or waits for you to enter EDL manually.</li>
             <li><strong>Upload the programmer.</strong> In EDL the device speaks the Qualcomm <strong>Sahara</strong> protocol. LTBox uploads the firmware's programmer (the <code>xbl_s_devprg</code>/<code>prog_firehose</code> loader) into device memory.</li>
             <li><strong>Read and write partitions.</strong> The programmer then speaks the <strong>Firehose</strong> protocol, which LTBox drives to erase, write, and read partitions by name or by LUN.</li>
             <li><strong>Reset.</strong> When the flash finishes, LTBox resets the device so it boots into the new firmware.</li>
@@ -204,14 +204,10 @@
       <a href="#test-key">The core idea: a trusted test key</a>
       <a href="#region-conversion">Region conversion</a>
       <a href="#rooting">Rooting</a>
-      <a href="#anti-rollback">Anti-rollback bypass</a>
+      <a href="#anti-rollback">Rollback Protection Bypass</a>
       <a href="#flashing-pipeline">The flashing pipeline</a>
     </aside>
   </div>
-
-  <footer class="site-footer">
-    <p>Personal documentation site. The LTBox pages mirror the <a href="https://github.com/miner7222/LTBox/wiki">project wiki</a>; the tool changes the boot chain of a locked device, so read the warnings on each page before you flash anything.</p>
-  </footer>
 
   <script src="../../assets/site.js"></script>
 </body>

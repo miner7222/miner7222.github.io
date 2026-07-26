@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>기기 연결 · LTBox 위키</title>
-  <meta name="description" content="Qualcomm USB 드라이버를 설치하고 USB 디버깅을 켠 뒤 LTBox가 Lenovo 태블릿을 인식하는지 확인한다.">
+  <meta name="description" content="퀄컴 USB 드라이버를 설치하고 USB 디버깅을 켠 뒤 LTBox가 레노버 태블릿을 인식하는지 확인한다.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/ko/connecting-a-device.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/connecting-a-device.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/connecting-a-device.html">
@@ -48,10 +48,10 @@
       <nav class="docs-nav">
         <a href="index.html">홈</a>
         <a class="is-current" aria-current="page" href="connecting-a-device.html">기기 연결</a>
-        <a href="install-same-region-firmware.html">같은 리전 펌웨어 설치</a>
-        <a href="install-other-region-firmware.html">다른 리전 펌웨어 설치</a>
+        <a href="install-same-region-firmware.html">같은 지역 펌웨어 설치</a>
+        <a href="install-other-region-firmware.html">다른 지역 펌웨어 설치</a>
         <a href="root-a-device.html">기기 루팅</a>
-        <a href="unroot-a-device.html">루팅 해제</a>
+        <a href="unroot-a-device.html">언루팅</a>
         <a href="how-it-works.html">동작 원리</a>
         <a href="troubleshooting.html">문제 해결</a>
       </nav>
@@ -73,19 +73,19 @@
         <p class="lead">LTBox의 대부분 작업은 기기가 연결된 상태에서만 동작한다. 이 문서는 드라이버를 설정하고 태블릿을 연결하는 방법을 설명한다.</p>
         <section class="section">
           <p class="step-label">01 / 드라이버</p>
-          <h2 id="install-drivers">Qualcomm USB 드라이버 설치(Windows)</h2>
+          <h2 id="install-drivers">퀄컴 USB 드라이버 설치(Windows)</h2>
           <p>
-            LTBox는 Qualcomm USB 드라이버를 <strong>kernel</strong> 또는 <strong>userspace</strong> 중 하나로 쓸 수 있고,
-            <strong>Settings → Qualcomm USB driver</strong>에서 선택한다. Windows 기본값은 <strong>kernel</strong>
+            LTBox는 퀄컴 USB 드라이버를 <strong>kernel</strong> 또는 <strong>userspace</strong> 중 하나로 쓸 수 있고,
+            <strong>설정 → 퀄컴 USB 드라이버</strong>에서 선택한다. Windows 기본값은 <strong>kernel</strong>
             드라이버이며, QFIL이 쓰는 것과 같은 드라이버이므로 두 도구를 재설치 없이 오갈 수 있다. 선택한 드라이버가
             없으면 대시보드에 드라이버 배너가 뜬다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd" alt="Qualcomm USB 드라이버가 없다는 배너가 표시된 LTBox 대시보드" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd" alt="퀄컴 USB 드라이버가 없다는 배너가 표시된 LTBox 대시보드" loading="lazy">
             <figcaption>선택한 드라이버가 설치되어 있지 않으면 드라이버 배너가 나타난다.</figcaption>
           </figure>
           <ol>
-            <li><strong>Download &amp; Install</strong> 버튼을 누른다.</li>
+            <li><strong>설치</strong> 버튼을 누른다.</li>
             <li>LTBox가 해당하는 공식 릴리스를 내려받아 설치한다. kernel 모드는 <a href="https://github.com/qualcomm/qcom-usb-kernel-drivers">qualcomm/qcom-usb-kernel-drivers</a>, userspace 모드는 <a href="https://github.com/qualcomm/qcom-usb-userspace-drivers">qualcomm/qcom-usb-userspace-drivers</a>를 쓴다. 설치 프로그램이 실행되면 Windows UAC 창을 허용한다.</li>
             <li>로그에 설치가 끝났다고 나오면 <strong>PC를 한 번 재부팅</strong>한다. 권장 사항이다.</li>
           </ol>
@@ -103,15 +103,15 @@
             <img width="2944" height="1840" src="https://github.com/user-attachments/assets/d7738508-882b-4d62-87b4-02ef94559ff6" alt="태블릿에 표시된 USB 디버깅 허용 팝업" loading="lazy">
             <figcaption>태블릿에서 USB 디버깅 팝업을 허용한다.</figcaption>
           </figure>
-          <h3>adb 서버 충돌이 보이면</h3>
+          <h3>ADB 서버 충돌</h3>
           <p>대시보드에 다음 메시지가 뜨는 경우다.</p>
-          <blockquote>An external adb server is holding the USB interface. Kill it to let LTBox connect.</blockquote>
+          <blockquote>외부 adb 서버가 USB 인터페이스를 점유하고 있습니다. LTBox가 연결할 수 있도록 종료하세요.</blockquote>
           <p>
-            메시지 옆의 <strong>Kill Server</strong> 버튼을 누른다. 다른 adb 서버가 종료되면서 LTBox가 USB 연결을
-            가져올 수 있다.
+            메시지 옆의 <strong>서버 종료</strong> 버튼을 누른다. 외부 adb 서버가 종료되면 LTBox가 USB 연결을
+            사용할 수 있다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553" alt="외부 adb 서버 경고와 Kill Server 버튼이 표시된 LTBox 대시보드" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553" alt="외부 adb 서버 경고와 서버 종료 버튼이 표시된 LTBox 대시보드" loading="lazy">
             <figcaption>대시보드에서 외부 adb 서버를 종료한다.</figcaption>
           </figure>
         </section>
@@ -120,20 +120,20 @@
           <p class="step-label">03 / 확인</p>
           <h2 id="confirm-the-connection">연결 확인</h2>
           <p>
-            대시보드에 기기 정보(Model, RAM, Storage, Slot, Anti-Rollback, Firmware)가 표시되면 연결된 것이다.
+            대시보드에 기기 정보(모델, RAM, 저장소, 슬롯, 롤백 보호, 펌웨어)가 표시되면 연결된 것이다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="모델, RAM, 저장 공간, 슬롯, 안티 롤백, 펌웨어가 표시된 LTBox 대시보드" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98" alt="모델, RAM, 저장소, 슬롯, 롤백 보호, 펌웨어가 표시된 LTBox 대시보드" loading="lazy">
             <figcaption>기기 정보가 보이면 LTBox가 연결된 상태다.</figcaption>
           </figure>
           <p>
             <strong>왼쪽 아래</strong>의 상태 표시기는 현재 연결 모드를 보여준다(예: <strong>ADB</strong>,
-            <strong>Bootloader</strong>, <strong>EDL</strong>).
+            <strong>부트로더</strong>, <strong>EDL</strong>).
           </p>
           <div class="callout">
             <strong>모드별 차이</strong>
             <p>
-              <strong>Bootloader</strong> 모드에서도 대시보드에 기기 정보가 표시된다.
+              <strong>부트로더</strong> 모드에서도 대시보드에 기기 정보가 표시된다.
               <strong>EDL</strong> 모드에서는 기기 정보가 <strong>표시되지 않으므로</strong> 왼쪽 아래 상태 표시기로
               확인한다.
             </p>
@@ -142,21 +142,17 @@
       </article>
       <nav class="pager" aria-label="페이지 이동">
         <a class="pager-prev" href="index.html"><span>이전</span><strong>홈</strong></a>
-        <a class="pager-next" href="install-same-region-firmware.html"><span>다음</span><strong>같은 리전 펌웨어 설치</strong></a>
+        <a class="pager-next" href="install-same-region-firmware.html"><span>다음</span><strong>같은 지역 펌웨어 설치</strong></a>
       </nav>
     </main>
 
     <aside class="toc doc-toc" aria-label="이 페이지의 목차">
       <p>이 페이지의 목차</p>
-      <a href="#install-drivers">Qualcomm USB 드라이버 설치(Windows)</a>
+      <a href="#install-drivers">퀄컴 USB 드라이버 설치(Windows)</a>
       <a href="#connect-the-device">기기 연결</a>
       <a href="#confirm-the-connection">연결 확인</a>
     </aside>
   </div>
-
-  <footer class="site-footer">
-    <p>개인 문서 사이트다. LTBox 문서는 <a href="https://github.com/miner7222/LTBox/wiki">프로젝트 위키</a>를 옮긴 것이며, 잠긴 기기의 부팅 체인을 건드리는 작업이므로 플래싱 전에 각 문서의 경고를 먼저 읽을 것.</p>
-  </footer>
 
   <script src="../../assets/site.js"></script>
 </body>
