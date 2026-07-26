@@ -51,7 +51,7 @@
         <a href="install-same-region-firmware.html">같은 지역 펌웨어 설치</a>
         <a href="install-other-region-firmware.html">다른 지역 펌웨어 설치</a>
         <a href="root-a-device.html">기기 루팅</a>
-        <a href="unroot-a-device.html">루팅 해제</a>
+        <a href="unroot-a-device.html">기기 언루팅</a>
         <a class="is-current" aria-current="page" href="how-it-works.html">동작 원리</a>
         <a href="troubleshooting.html">문제 해결</a>
       </nav>
@@ -136,7 +136,7 @@
           </p>
           <p>
             패치가 끝나면 이미지를 다시 패킹하고 AVB 테스트 키로 다시 서명한다. 부트로더가 그 서명을 신뢰하므로 기기는
-            수정된 이미지로 부팅된다. <strong>Unroot</strong>는 루팅 전에 LTBox가 백업해 둔 순정 부트 이미지를 그대로
+            수정된 이미지로 부팅된다. <strong>언루팅</strong>은 루팅 전에 LTBox가 백업해 둔 순정 부트 이미지를 그대로
             되돌린다.
           </p>
         </section>
@@ -157,7 +157,7 @@
               <p><strong>기기의 하한값을 읽는다.</strong> 어디에서 읽는지는 플래싱을 시작한 상태에 따라 다르다.</p>
               <ul>
                 <li><strong>EDL</strong>에서 시작하면 두 슬롯 모두에서 <code>boot</code>과 <code>vbmeta_system</code>을 덤프해 위치별로 가장 큰 인덱스를 취한다. 두 슬롯에 서로 다른 이미지가 들어 있을 수 있기 때문이다.</li>
-                <li><strong>Fastboot</strong>에서는 <code>stored_rollback_index:N</code> 항목을 분류한다. 관련된 두 위치 중 낮은 쪽이 <code>vbmeta_system</code>, 높은 쪽이 <code>boot</code>이다.</li>
+                <li><strong>부트로더 모드</strong>에서는 LTBox가 <code>stored_rollback_index:N</code> 항목을 읽어 분류한다. 관련된 두 위치 중 낮은 쪽이 <code>vbmeta_system</code>, 높은 쪽이 <code>boot</code>이다.</li>
               </ul>
               <p>순정이 아닌 값이 하나도 없으면 기기에 하한값이 없다는 뜻이므로 패치가 필요 없다.</p>
             </li>
@@ -180,7 +180,7 @@
             전체 플래싱은 다음 단계로 진행된다.
           </p>
           <ol>
-            <li><strong>EDL 진입.</strong> LTBox가 현재 상태에서 기기를 EDL로 보낸다. ADB나 Fastboot에서 EDL로 재부팅하거나, 사용자가 직접 EDL로 진입할 때까지 기다린다.</li>
+            <li><strong>EDL 진입.</strong> LTBox는 기기가 이미 EDL에 있는지, ADB 또는 부트로더 모드로 연결되었는지 확인한다. 이미 EDL이면 그대로 진행하고, ADB나 부트로더 모드면 EDL로 재부팅한다. 어느 쪽도 아니면 사용자가 직접 EDL로 진입할 때까지 기다린다.</li>
             <li><strong>프로그래머 업로드.</strong> EDL에서 기기는 퀄컴 <strong>Sahara</strong> 프로토콜로 통신한다. LTBox는 펌웨어의 프로그래머(<code>xbl_s_devprg</code>/<code>prog_firehose</code> 로더)를 기기 메모리에 업로드한다.</li>
             <li><strong>파티션 읽기·쓰기.</strong> 이후 프로그래머는 <strong>Firehose</strong> 프로토콜로 통신하고, LTBox는 이를 통해 이름이나 LUN 기준으로 파티션을 지우고 쓰고 읽는다.</li>
             <li><strong>리셋.</strong> 플래싱이 끝나면 LTBox가 기기를 리셋해 새 펌웨어로 부팅시킨다.</li>
@@ -192,7 +192,7 @@
         </section>
       </article>
       <nav class="pager" aria-label="페이지 이동">
-        <a class="pager-prev" href="unroot-a-device.html"><span>이전</span><strong>루팅 해제</strong></a>
+        <a class="pager-prev" href="unroot-a-device.html"><span>이전</span><strong>기기 언루팅</strong></a>
         <a class="pager-next" href="troubleshooting.html"><span>다음</span><strong>문제 해결</strong></a>
       </nav>
     </main>
