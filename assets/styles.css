@@ -419,6 +419,33 @@ h1 {
   letter-spacing: -0.01em;
 }
 
+.document-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.document-heading h1 {
+  flex: 1 1 18rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.document-updated {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 h2 {
   margin: 0 0 16px;
   padding-bottom: 0.3em;
@@ -1312,6 +1339,12 @@ blockquote {
 @media (max-width: 640px) {
   main {
     padding: 16px;
+  }
+
+  .document-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .docs-shell {

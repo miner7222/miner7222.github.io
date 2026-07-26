@@ -5,6 +5,7 @@ const LABELS = {
     failed: "실패",
     copyLink: "이 섹션 링크 복사",
     linkCopied: "링크 복사됨",
+    lastUpdated: "마지막 수정",
   },
   en: {
     copy: "Copy",
@@ -12,10 +13,42 @@ const LABELS = {
     failed: "Failed",
     copyLink: "Copy link to this section",
     linkCopied: "Link copied",
+    lastUpdated: "Last updated",
   },
 };
 
 const labels = LABELS[document.documentElement.lang] ?? LABELS.en;
+
+/* Document last-modified time ----------------------------------------- */
+
+// `document.lastModified` comes from the document response, so it tracks the
+// individual HTML file rather than the shared stylesheet or script. Formatting
+// without an explicit locale or time zone uses the reader's own settings.
+const documentTitle = document.querySelector(".doc-article > h1, .hero-copy > h1");
+const modifiedAt = new Date(document.lastModified);
+
+if (documentTitle && !Number.isNaN(modifiedAt.getTime())) {
+  const heading = document.createElement("div");
+  heading.className = "document-heading";
+
+  const updated = document.createElement("p");
+  updated.className = "document-updated";
+
+  const label = document.createElement("span");
+  label.textContent = labels.lastUpdated;
+
+  const time = document.createElement("time");
+  time.dateTime = modifiedAt.toISOString();
+  time.title = modifiedAt.toISOString();
+  time.textContent = new Intl.DateTimeFormat(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(modifiedAt);
+
+  updated.append(label, " ", time);
+  documentTitle.before(heading);
+  heading.append(documentTitle, updated);
+}
 
 /* Copy buttons ---------------------------------------------------------- */
 
