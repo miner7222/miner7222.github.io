@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>문제 해결 · LTBox 위키</title>
-  <meta name="description" content="Windows 실행 시 크래시, TEE 손상, Play Integrity 부분 통과, Widevine L3 등 알려진 LTBox 문제의 해결책.">
+  <meta name="description" content="Windows 실행 시 크래시, LenovoRSA 펌웨어 검증 실패, TEE 손상, Play Integrity 부분 통과, Widevine L3 등 알려진 LTBox 문제의 해결책.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/ko/troubleshooting.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/troubleshooting.html">
@@ -94,6 +94,19 @@
         </section>
 
         <section class="section">
+          <h2 id="lenovo-rsa-firmware">LenovoRSA 펌웨어 검증에서 플래싱이 중단된다</h2>
+          <p>
+            펌웨어 플래싱 중 <code>Flash: a LenovoRSA-key device only accepts same-region, non-downgrade LenovoRSA-key firmware - aborting</code> 메시지와 함께
+            중단되면, 먼저 모델에 맞는 취약점이 남아 있는 오래된 빌드를 설치한다. 빌드 컷오프는
+            <a href="index.html#supported-devices">지원 기기</a>에서 확인한다.
+          </p>
+          <p>
+            다른 방법으로 <a href="https://github.com/miner7222/DynoBox">DynoBox</a>를 이용해 펌웨어를 다시 서명하고
+            <code>abl</code>을 이전 버전으로 교체할 수 있다. 그렇게 취약점이 되돌아온 빌드를 사용해도 된다.
+          </p>
+        </section>
+
+        <section class="section">
           <h2 id="repair-tee">손상된 TEE 복구</h2>
           <div class="callout">
             <strong>적용 범위</strong>
@@ -158,6 +171,7 @@ su -c 'LD_LIBRARY_PATH=/vendor/lib64/hw KmInstallKeybox Keybox_file Device_ID tr
     <aside class="toc doc-toc" aria-label="이 페이지의 목차">
       <p>이 페이지의 목차</p>
       <a href="#launch-crash">실행 시 크래시가 나거나 빈 창만 뜬다(Windows)</a>
+      <a href="#lenovo-rsa-firmware">LenovoRSA 펌웨어 검증에서 플래싱이 중단된다</a>
       <a href="#repair-tee">손상된 TEE 복구</a>
       <a href="#play-integrity">Play Integrity가 일부만 통과한다</a>
       <a href="#widevine">Widevine이 L3으로 표시된다</a>
