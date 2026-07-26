@@ -81,9 +81,21 @@
         <section class="section">
           <p class="step-label">01 / Region</p>
           <h2 id="region">Region</h2>
+          <div class="callout">
+            <strong>You may not see this screen</strong>
+            <p>
+              When the wizard opens, LTBox looks up the sale area registered to the device's serial number,
+              preselects <strong>PRC</strong> or <strong>ROW</strong> from it, and goes straight to
+              <strong>Flash Target</strong>. This screen appears only when that lookup cannot decide: there is no
+              serial to read (the device is not connected over ADB or the bootloader), the lookup fails, or the sale
+              area is neither China nor global. When no serial is available LTBox asks you to type one in — dismiss
+              that prompt to choose by hand. A model sold only in China is preselected as PRC without any lookup.
+            </p>
+          </div>
           <p>
             Choose your device's <strong>original</strong> hardware region, no matter which firmware is currently
-            installed. In this example it is <strong>PRC</strong>.
+            installed. In this example it is <strong>PRC</strong>. The region can still be changed from the
+            <strong>Confirm</strong> screen.
           </p>
           <figure class="media">
             <img width="1435" height="1085" src="https://github.com/user-attachments/assets/7e4e5b94-0cc0-4746-8d9d-f844b8e1cdc5" alt="Select Device Region step in the LTBox wizard" loading="lazy">

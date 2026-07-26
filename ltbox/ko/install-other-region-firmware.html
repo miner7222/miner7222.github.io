@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>다른 리전 펌웨어 설치 · LTBox 위키</title>
-  <meta name="description" content="LTBox의 Flash Firmware 마법사로 Lenovo 태블릿을 PRC와 ROW 리전 사이에서 변환한다.">
+  <title>다른 지역 펌웨어 설치 · LTBox 위키</title>
+  <meta name="description" content="LTBox의 펌웨어 플래싱 마법사로 레노버 태블릿을 PRC와 ROW 지역 사이에서 변환한다.">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/ko/install-other-region-firmware.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/install-other-region-firmware.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/install-other-region-firmware.html">
@@ -48,8 +48,8 @@
       <nav class="docs-nav">
         <a href="index.html">홈</a>
         <a href="connecting-a-device.html">기기 연결</a>
-        <a href="install-same-region-firmware.html">같은 리전 펌웨어 설치</a>
-        <a class="is-current" aria-current="page" href="install-other-region-firmware.html">다른 리전 펌웨어 설치</a>
+        <a href="install-same-region-firmware.html">같은 지역 펌웨어 설치</a>
+        <a class="is-current" aria-current="page" href="install-other-region-firmware.html">다른 지역 펌웨어 설치</a>
         <a href="root-a-device.html">기기 루팅</a>
         <a href="unroot-a-device.html">루팅 해제</a>
         <a href="how-it-works.html">동작 원리</a>
@@ -66,101 +66,111 @@
       <nav class="breadcrumb" aria-label="현재 위치">
         <a href="../../index.html">홈</a>
         <a href="index.html">LTBox</a>
-        <span aria-current="page">다른 리전 펌웨어 설치</span>
+        <span aria-current="page">다른 지역 펌웨어 설치</span>
       </nav>
       <article class="article doc-article">
-        <h1>다른 리전 펌웨어 설치</h1>
-        <p class="lead">이 문서는 중국판 <strong>Yoga Pad Pro AI</strong>에 글로벌판 <strong>Yoga Tab Plus AI</strong> 펌웨어를 설치하는 예시 하나를 사용한다. 같은 모델을 다른 리전으로 판매한 경우다.</p>
+        <h1>다른 지역 펌웨어 설치</h1>
+        <p class="lead">이 문서는 중국판 <strong>Yoga Pad Pro AI</strong>에 글로벌판 <strong>Yoga Tab Plus AI</strong> 펌웨어를 설치하는 예시 하나를 사용한다. 같은 모델을 다른 지역으로 판매한 경우다.</p>
         <p>현재 설치된 중국 펌웨어의 버전은 상관없다. 더 낮아도 되고 더 높아도 된다.</p>
         <p>
-          기기가 <strong>USB 디버깅</strong> 모드나 <strong>Bootloader</strong> 모드로 연결되면 시작할 수 있다.
+          기기가 <strong>USB 디버깅</strong> 모드나 <strong>부트로더</strong> 모드로 연결되면 시작할 수 있다.
           도움이 필요하면 <a href="connecting-a-device.html">기기 연결</a>을 참고한다.
         </p>
-        <p>사이드바에서 <strong>Flash Firmware</strong>를 누르고 마법사를 따라간다.</p>
+        <p>사이드바에서 <strong>펌웨어 플래싱</strong>을 누르고 마법사를 따라간다.</p>
 
         <section class="section">
-          <p class="step-label">01 / 리전</p>
-          <h2 id="region">Region</h2>
+          <p class="step-label">01 / 지역</p>
+          <h2 id="region">지역</h2>
+          <div class="callout">
+            <strong>이 화면이 보이지 않을 수 있다</strong>
+            <p>
+              마법사를 열면 LTBox가 기기 일련번호에 등록된 판매 지역을 조회해 <strong>PRC</strong> 또는
+              <strong>ROW</strong>를 미리 선택하고 곧바로 <strong>플래싱 대상</strong> 단계로 넘어간다. 이 화면은 조회로
+              판단할 수 없을 때만 나타난다. 읽을 일련번호가 없거나(ADB나 부트로더로 연결되어 있지 않은 경우), 조회에
+              실패했거나, 판매 지역이 중국도 글로벌도 아닌 경우다. 일련번호를 읽을 수 없으면 LTBox가 직접 입력하도록
+              요청하며, 그 창을 닫으면 수동으로 고를 수 있다. 중국에서만 판매된 모델은 조회 없이 PRC로 미리 선택된다.
+            </p>
+          </div>
           <p>
-            현재 어떤 펌웨어가 설치되어 있든 상관없이 기기의 <strong>원래</strong> 하드웨어 리전을 고른다. 이 예시에서는
-            <strong>PRC</strong>다.
+            현재 어떤 펌웨어가 설치되어 있든 상관없이 기기의 <strong>원래</strong> 하드웨어 지역을 고른다. 이 예시에서는
+            <strong>PRC</strong>다. 지역은 <strong>확인</strong> 화면에서 다시 바꿀 수 있다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/4eedd79b-de16-4433-aef6-cd5ac714d9ef" alt="LTBox 마법사의 Select Device Region 단계" loading="lazy">
-            <figcaption>기기의 원래 리전을 고른다.</figcaption>
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/4eedd79b-de16-4433-aef6-cd5ac714d9ef" alt="LTBox 마법사의 기기 지역 선택 단계" loading="lazy">
+            <figcaption>기기의 원래 지역을 고른다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">02 / 대상</p>
-          <h2 id="flash-target">Flash Target</h2>
+          <h2 id="flash-target">플래싱 대상</h2>
           <p>
-            기기의 원래 리전과 펌웨어 리전을 비교한다. 이 예시에서는 두 리전이 다르므로
-            <strong>Install other region firmware</strong>를 고른다.
+            기기의 원래 지역과 펌웨어 지역을 비교한다. 이 예시에서는 두 지역이 다르므로
+            <strong>다른 지역 펌웨어 설치</strong>를 고른다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/71e7fe22-0375-48d1-a613-fd1205c695b7" alt="LTBox 마법사의 Select Flash Target 단계" loading="lazy">
-            <figcaption>리전이 다르므로 다른 리전 대상을 고른다.</figcaption>
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/71e7fe22-0375-48d1-a613-fd1205c695b7" alt="LTBox 마법사의 플래싱 대상 선택 단계" loading="lazy">
+            <figcaption>지역이 다르므로 다른 지역 대상을 고른다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">03 / 데이터</p>
-          <h2 id="data-mode">Data Mode</h2>
+          <h2 id="data-mode">데이터 모드</h2>
           <p>
-            사용자 데이터를 유지할지 지울지 고른다. 설치된 펌웨어 리전과 대상 펌웨어 리전이 다르면 반드시
-            <strong>Wipe Data</strong>를 골라야 한다. 다른 리전 펌웨어가 이미 설치되어 있고 그것을 다시 설치하거나
-            업데이트만 하는 경우라면 <strong>Keep Data</strong>도 괜찮다.
+            사용자 데이터를 유지할지 지울지 고른다. 설치된 펌웨어 지역과 대상 펌웨어 지역이 다르면 반드시
+            <strong>데이터 초기화</strong>를 골라야 한다. 다른 지역 펌웨어가 이미 설치되어 있고 그것을 다시 설치하거나
+            업데이트만 하는 경우라면 <strong>데이터 유지</strong>도 괜찮다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/d69f6fe7-2a47-4f34-a076-c657f9617772" alt="LTBox 마법사의 Select Data Mode 단계" loading="lazy">
-            <figcaption>리전을 바꾸는 경우에는 Wipe Data가 필요하다.</figcaption>
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/d69f6fe7-2a47-4f34-a076-c657f9617772" alt="LTBox 마법사의 데이터 모드 선택 단계" loading="lazy">
+            <figcaption>지역을 바꾸는 경우에는 데이터 초기화가 필요하다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">04 / 국가</p>
-          <h2 id="country-code">Country Code</h2>
+          <h2 id="country-code">국가 코드</h2>
           <p>
-            <strong>Wipe Data</strong>를 고르면 LTBox가 국가 코드를 묻는다. 보통 거주 국가를 고르면 된다. 주로 허용되는
+            <strong>데이터 초기화</strong>를 고르면 LTBox가 국가 코드를 묻는다. 보통 거주 국가를 고르면 된다. 주로 허용되는
             Wi-Fi 채널을 결정하며, 그 밖에 크게 바뀌는 것은 없다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/85c6ecef-e108-4c01-8a89-f52755fe5bb4" alt="LTBox 마법사의 Select Country Code 단계" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/85c6ecef-e108-4c01-8a89-f52755fe5bb4" alt="LTBox 마법사의 국가 코드 선택 단계" loading="lazy">
             <figcaption>국가 코드는 대체로 허용 Wi-Fi 채널에 영향을 준다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">05 / 폴더</p>
-          <h2 id="firmware-folder">Firmware Folder</h2>
+          <h2 id="firmware-folder">펌웨어 폴더</h2>
           <p>
             펌웨어 이미지가 들어 있는 폴더를 고른다. 이 예시에서는
             <code>TB520FU_ROW_OPEN_USER_Q00002.0_W_ZUI_17.5.10.096_ST_251127\image</code> 폴더다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/905890cf-147e-43a7-a744-fd17ca5ee069" alt="LTBox 마법사의 Select Firmware Folder 단계" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/905890cf-147e-43a7-a744-fd17ca5ee069" alt="LTBox 마법사의 펌웨어 폴더 선택 단계" loading="lazy">
             <figcaption>펌웨어 이미지가 있는 폴더를 지정한다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">06 / 확인</p>
-          <h2 id="confirm">Confirm</h2>
+          <h2 id="confirm">확인</h2>
           <p>
-            고른 옵션을 확인한 뒤 <strong>Start</strong>를 누른다. 작업이 시작되고 필요에 따라 기기가 여러 번 재부팅된다.
+            고른 옵션을 확인한 뒤 <strong>시작</strong>을 누른다. 작업이 시작되고 필요에 따라 기기가 여러 번 재부팅된다.
           </p>
           <figure class="media">
-            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/278e5f90-a20c-4381-9bb6-4ceb93fb9ddc" alt="LTBox 마법사의 Confirm 단계" loading="lazy">
+            <img width="1435" height="1085" src="https://github.com/user-attachments/assets/278e5f90-a20c-4381-9bb6-4ceb93fb9ddc" alt="LTBox 마법사의 확인 단계" loading="lazy">
             <figcaption>시작 전에 모든 옵션을 확인한다.</figcaption>
           </figure>
         </section>
 
         <section class="section">
           <p class="step-label">07 / 플래싱</p>
-          <h2 id="flash">Flash</h2>
+          <h2 id="flash">플래싱</h2>
           <p>
-            <strong>Flash firmware partitions</strong> 단계가 가장 오래 걸린다. <strong>Show log</strong>를 누르면 더
+            <strong>펌웨어 플래싱 진행</strong> 단계가 가장 오래 걸린다. <strong>로그 보기</strong>를 누르면 더
             자세한 진행 상황을 볼 수 있다.
           </p>
           <figure class="media">
@@ -172,30 +182,30 @@
         <section class="section">
           <p class="step-label">08 / 완료</p>
           <h2 id="done">완료</h2>
-          <p>작업이 끝나면 Yoga Pad Pro AI가 Yoga Tab Plus AI 펌웨어로 부팅한다.</p>
+          <p>작업이 끝나면 Yoga Pad Pro AI가 Yoga Tab Plus AI 펌웨어로 부팅된다.</p>
         </section>
       </article>
       <nav class="pager" aria-label="페이지 이동">
-        <a class="pager-prev" href="install-same-region-firmware.html"><span>이전</span><strong>같은 리전 펌웨어 설치</strong></a>
+        <a class="pager-prev" href="install-same-region-firmware.html"><span>이전</span><strong>같은 지역 펌웨어 설치</strong></a>
         <a class="pager-next" href="root-a-device.html"><span>다음</span><strong>기기 루팅</strong></a>
       </nav>
     </main>
 
     <aside class="toc doc-toc" aria-label="이 페이지의 목차">
       <p>이 페이지의 목차</p>
-      <a href="#region">Region</a>
-      <a href="#flash-target">Flash Target</a>
-      <a href="#data-mode">Data Mode</a>
-      <a href="#country-code">Country Code</a>
-      <a href="#firmware-folder">Firmware Folder</a>
-      <a href="#confirm">Confirm</a>
-      <a href="#flash">Flash</a>
+      <a href="#region">지역</a>
+      <a href="#flash-target">플래싱 대상</a>
+      <a href="#data-mode">데이터 모드</a>
+      <a href="#country-code">국가 코드</a>
+      <a href="#firmware-folder">펌웨어 폴더</a>
+      <a href="#confirm">확인</a>
+      <a href="#flash">플래싱</a>
       <a href="#done">완료</a>
     </aside>
   </div>
 
   <footer class="site-footer">
-    <p>개인 문서 사이트다. LTBox 문서는 <a href="https://github.com/miner7222/LTBox/wiki">프로젝트 위키</a>를 옮긴 것이며, 잠긴 기기의 부팅 체인을 건드리는 작업이므로 플래싱 전에 각 문서의 경고를 먼저 읽을 것.</p>
+    <p>개인 문서 사이트다. LTBox는 잠긴 기기의 부팅 체인을 건드리는 도구이므로 플래싱 전에 각 문서의 경고를 먼저 읽을 것.</p>
   </footer>
 
   <script src="../../assets/site.js"></script>

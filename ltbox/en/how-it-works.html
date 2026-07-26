@@ -149,18 +149,29 @@
             rollback index is lower than the value the device has already committed. This is what normally blocks
             downgrades.
           </p>
-          <p>LTBox handles it like this:</p>
+          <p>
+            Rollback indices are recorded against two partitions, so LTBox tracks a separate floor for
+            <code>boot</code> and for <code>vbmeta_system</code> instead of one device-wide number, and each image is
+            judged against the floor for its own location. It handles the bypass like this:
+          </p>
           <ol>
-            <li><strong>Read the device value.</strong> It reads the Fastboot <code>stored_rollback_index</code> values and takes the highest non-stock one (<code>max(v &gt; 1)</code>). If every reported value is still stock (<code>0</code> / <code>1</code>), the device has no non-stock index and no patch is needed.</li>
             <li>
-              <p><strong>Compare and patch.</strong> It compares the firmware's rollback index with the device value. There are three modes (shown on the Confirm screen):</p>
+              <p><strong>Read the device floors.</strong> Where they come from depends on how the flash started:</p>
               <ul>
-                <li><strong>Modify</strong> — always update the target images to the device's index.</li>
-                <li><strong>Auto</strong> — update only when the firmware index is lower than the device index (the case that would otherwise be rejected).</li>
-                <li><strong>Ignore</strong> — leave the rollback index alone.</li>
+                <li>Starting in <strong>EDL</strong>, LTBox dumps <code>boot</code> and <code>vbmeta_system</code> from both slots and takes the highest index for each location — the two slots can hold different images.</li>
+                <li>Over <strong>Fastboot</strong>, it classifies the <code>stored_rollback_index:N</code> entries: of the two relevant locations, the lower one is <code>vbmeta_system</code> and the higher one is <code>boot</code>.</li>
+              </ul>
+              <p>When nothing non-stock is committed, the device has no floor and no patch is needed.</p>
+            </li>
+            <li>
+              <p><strong>Compare and patch.</strong> Each image's rollback index is compared with the floor for its own location. There are three modes (shown on the Confirm screen):</p>
+              <ul>
+                <li><strong>On</strong> — always update the target images to the device's floor.</li>
+                <li><strong>Auto</strong> — update only when the image's index is lower than its floor (the case that would otherwise be rejected).</li>
+                <li><strong>Off</strong> — leave the rollback index alone.</li>
               </ul>
             </li>
-            <li><strong>Update.</strong> When a patch is needed, the chained images are re-signed (or given a fresh hash footer) with a rollback index that matches the device, so the bootloader no longer sees them as "older" builds.</li>
+            <li><strong>Update.</strong> When a patch is needed, the image is re-signed (or given a fresh hash footer) with the floor for its location, so the bootloader no longer sees it as an "older" build.</li>
           </ol>
         </section>
 
