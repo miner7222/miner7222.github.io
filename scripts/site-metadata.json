@@ -10,24 +10,24 @@
       "updatedAt": "2026-07-26T04:46:58.117Z"
     },
     "ltbox/en/connecting-a-device.html": {
-      "contentHash": "54e0df3097523345fc46af6c1a2b509f8ff2d211d4920e8c71796b504c5d3e76",
-      "updatedAt": "2026-07-26T04:18:17.000Z"
+      "contentHash": "e5ef369eef5fb52be6598a48d7bb47480f6a56aef1a6e60b74f709e294fab112",
+      "updatedAt": "2026-08-21T17:28:28.843Z"
     },
     "ltbox/en/how-it-works.html": {
       "contentHash": "d9ffda48560d22d6e4e169c0445af3d8768c51a1e6081dfee8e3834ecda79d1e",
       "updatedAt": "2026-07-26T04:18:17.000Z"
     },
     "ltbox/en/index.html": {
-      "contentHash": "33042013345d3cc1e8e6218ef4642d131bece8193004b8e0896f9bd65d014b53",
-      "updatedAt": "2026-07-26T04:18:17.000Z"
+      "contentHash": "ca2584405e0d04b05e3757385224bac9efeefd460cc822d7b3fb4c93dffaf357",
+      "updatedAt": "2026-08-21T17:28:28.845Z"
     },
     "ltbox/en/install-other-region-firmware.html": {
-      "contentHash": "6324bc82191250a2bc0cff246a2d18065a8674a16db4f42b7028a438340aa9c6",
-      "updatedAt": "2026-07-26T04:18:17.000Z"
+      "contentHash": "2b7506361a17d0dad728453da8221dfb829e9382b6e8874c799346a8140b1642",
+      "updatedAt": "2026-08-21T17:28:28.845Z"
     },
     "ltbox/en/install-same-region-firmware.html": {
-      "contentHash": "b774811f9e83df3ca58bba94e4668464d63ea8315a68354622d11c581a934c8b",
-      "updatedAt": "2026-07-26T04:18:17.000Z"
+      "contentHash": "e587d1844693fcb3d6f6ce9429f613161be1d443d826bfd4e1fcf6bcdd58c43d",
+      "updatedAt": "2026-08-21T17:28:28.845Z"
     },
     "ltbox/en/root-a-device.html": {
       "contentHash": "3904b4ae5f577bd654482c0f20ca9a32f45dea7d79def2d41f50361710c02827",
@@ -42,24 +42,24 @@
       "updatedAt": "2026-07-26T04:18:17.000Z"
     },
     "ltbox/ko/connecting-a-device.html": {
-      "contentHash": "84e5a198218747f257d397588e3aced5f889f048f52ac0aa1eea7e7449091823",
-      "updatedAt": "2026-07-26T04:19:03.000Z"
+      "contentHash": "5a92fd68fee84e45010487b55b70d9f4352a8c82ee89977aa58c3195126d136e",
+      "updatedAt": "2026-08-21T17:28:28.846Z"
     },
     "ltbox/ko/how-it-works.html": {
       "contentHash": "d13c6c555b7daa8ccf007ae0784ac3ecf6e8c5d6828905ff9fc18d6c90d41cfe",
       "updatedAt": "2026-07-26T04:19:03.000Z"
     },
     "ltbox/ko/index.html": {
-      "contentHash": "c96c13a304537a091b51cbb75dcba6bf165fa000127ca4d7bc07fd606d48e34a",
-      "updatedAt": "2026-07-26T04:19:03.000Z"
+      "contentHash": "98b3cb81effe4586920620e4bcbe8eb26cba7157dace38ec468224e83241c41e",
+      "updatedAt": "2026-08-21T17:28:28.846Z"
     },
     "ltbox/ko/install-other-region-firmware.html": {
-      "contentHash": "84797eef7f73d0a668e5dda65c289af9d3f8c9494c6dc0a1f3d7878868be8d47",
-      "updatedAt": "2026-07-26T04:19:03.000Z"
+      "contentHash": "ae83c87e2e61b637a194be63a69d2d35241aec319b92eb3ec6d1bec815b0d306",
+      "updatedAt": "2026-08-21T17:28:28.847Z"
     },
     "ltbox/ko/install-same-region-firmware.html": {
-      "contentHash": "7e5dc951eefcc9f293bc75fb9e1cebb45e4524fd44e43239e6a8cca21fe384ca",
-      "updatedAt": "2026-07-26T04:19:03.000Z"
+      "contentHash": "4a7c91f2d364b52cb6b8d4aaceb4da59e97603574717fd9aedf7c2b541b0285d",
+      "updatedAt": "2026-08-21T17:28:28.847Z"
     },
     "ltbox/ko/root-a-device.html": {
       "contentHash": "2767cc7928d1f0a3e436aaf2981d0d8fac667e2499d5ceb58006dd8b1faf178e",
