@@ -227,8 +227,10 @@
         <section class="section">
           <h2 id="supported-devices">Supported devices</h2>
           <p>
-            The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on has this
-            vulnerability patched.
+            Every Snapdragon Lenovo device released before 2026 ships a bootloader that trusts the AOSP test key,
+            starting with the Lenovo K5 Pro‡ in 2018.§ It only became public in the Chinese community — and LTBox
+            only written — in 2025, so support is limited to the models below, chosen for what could be tested and
+            what was worth testing.
           </p>
           <div class="table-wrap">
             <table class="wiki-table">
@@ -244,6 +246,13 @@
               </tbody>
             </table>
           </div>
+          <p class="footnote">
+            <strong>‡ Tablets.</strong> On tablets the range starts with the Lenovo Yoga Smart Tab, released in 2019.
+          </p>
+          <p class="footnote">
+            <strong>§ Exception.</strong> Models with a near-identical Motorola counterpart are not affected — their
+            firmware appears to have been built by the Motorola team, which was not exposed to this vulnerability.
+          </p>
           <p class="footnote">
             <strong>† Cutoff.</strong> Some models received an OTA that replaces the <code>AvbRSAPublicKey</code>
             embedded in the ABL from the AOSP test key to a new key.

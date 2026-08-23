@@ -226,8 +226,9 @@
         <section class="section">
           <h2 id="supported-devices">지원 기기</h2>
           <p>
-            아래 기기들은 AOSP 테스트 키를 신뢰하는 부트로더를 탑재하고 있다. 2026년부터 출시된 하드웨어는 이 취약점이
-            패치되어 있다.
+            AOSP 테스트 키를 신뢰하는 부트로더를 탑재한 레노버 모델은 폰 기준 2018년에 출시된 Lenovo K5 Pro‡부터
+            2026년 이전까지 출시된 모든 스냅드래곤 모델이 해당한다.§ 다만 이 사실이 중국 커뮤니티에서 공론화되고
+            LTBox가 만들어진 시점은 2025년으로, 테스트 여건과 실익을 고려해 아래 모델만을 지원한다.
           </p>
           <div class="table-wrap">
             <table class="wiki-table">
@@ -243,6 +244,13 @@
               </tbody>
             </table>
           </div>
+          <p class="footnote">
+            <strong>‡ 태블릿.</strong> 태블릿은 2019년에 출시된 Lenovo Yoga Smart Tab부터 해당한다.
+          </p>
+          <p class="footnote">
+            <strong>§ 예외.</strong> 사양이 거의 같은 Motorola 모델이 존재하는 경우는 해당하지 않는다. 이 취약점에
+            노출되지 않은 Motorola 팀이 펌웨어를 빌드한 것으로 보인다.
+          </p>
           <p class="footnote">
             <strong>† 컷오프.</strong> 일부 모델은 ABL에 들어 있는 <code>AvbRSAPublicKey</code>를 AOSP 테스트 키에서
             새 키로 교체하는 OTA를 받았다.
