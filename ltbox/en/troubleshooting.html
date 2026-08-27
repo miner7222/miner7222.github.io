@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Troubleshooting · LTBox Wiki</title>
-  <meta name="description" content="Fixes for known LTBox issues: launch crashes on Windows, LenovoRSA firmware validation failures, a damaged TEE, partial Play Integrity verdicts, and Widevine dropping to L3.">
+  <meta name="description" content="Fixes for known LTBox issues: launch crashes on Windows, operations stopping on firmware with the vulnerability fixed, a damaged TEE, partial Play Integrity verdicts, and Widevine dropping to L3.">
   <meta name="document-updated" content="2026-07-26T04:18:17.000Z">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/troubleshooting.html">
@@ -95,11 +95,11 @@
         </section>
 
         <section class="section">
-          <h2 id="lenovo-rsa-firmware">Flash stops at LenovoRSA firmware validation</h2>
+          <h2 id="lenovo-rsa-firmware">An operation stops on firmware with the vulnerability fixed</h2>
           <p>
-            If Flash stops with <code>Flash: a LenovoRSA-key device only accepts same-region, non-downgrade LenovoRSA-key firmware - aborting</code>,
-            install an older build for your model that still has the vulnerability first. Refer to
-            <a href="index.html#supported-devices">Supported devices</a> for the build cutoff.
+            If any operation stops with <code>This device is on firmware where the AOSP test-key vulnerability is
+            fixed, so … cannot run.</code> — install an older build for your model that still has the vulnerability
+            first. Refer to <a href="index.html#supported-devices">Supported devices</a> for the build cutoff.
           </p>
           <p>
             Alternatively, use <a href="https://github.com/miner7222/DynoBox">DynoBox</a> to re-sign the firmware and
@@ -173,7 +173,7 @@ su -c 'LD_LIBRARY_PATH=/vendor/lib64/hw KmInstallKeybox Keybox_file Device_ID tr
     <aside class="toc doc-toc" aria-label="On this page">
       <p>On this page</p>
       <a href="#launch-crash">LTBox crashes on launch or shows a blank window (Windows)</a>
-      <a href="#lenovo-rsa-firmware">Flash stops at LenovoRSA firmware validation</a>
+      <a href="#lenovo-rsa-firmware">An operation stops on firmware with the vulnerability fixed</a>
       <a href="#repair-tee">Repair a damaged TEE</a>
       <a href="#play-integrity">Play Integrity passes only partially</a>
       <a href="#widevine">Widevine shows L3</a>
