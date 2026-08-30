@@ -88,11 +88,39 @@
         <section class="section">
           <p class="step-label">Quick start</p>
           <h2 id="windows">Windows — <code>x86_64</code> / <code>arm64</code></h2>
+          <p><strong>Recommended: Install with <a href="https://scoop.sh/">Scoop</a>.</strong> The Windows build carries no code-signing certificate.</p>
+          <ol>
+            <li>
+              <p>Install LTBox:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>scoop bucket add ltbox https://github.com/miner7222/scoop-bucket
+scoop install ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p>Update LTBox later:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>scoop update ltbox</code></pre>
+              </div>
+            </li>
+            <li>Open LTBox, pick a task from the sidebar, and follow the wizard.</li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>Manual archive alternative (without a package manager)</strong></summary>
           <ol>
             <li>Download the <a href="https://github.com/miner7222/LTBox/releases/latest">latest release</a> and extract the zip (no spaces or special characters in the path).</li>
             <li>Double-click <strong><code>ltbox.exe</code></strong>.</li>
             <li>Pick a task from the sidebar and follow the wizard.</li>
           </ol>
+          </details>
           <div class="callout">
             <strong>Qualcomm USB drivers</strong>
             <p>
@@ -111,6 +139,64 @@
         <section class="section">
           <p class="step-label">Quick start</p>
           <h2 id="linux">Linux — <code>x86_64</code> / <code>aarch64</code></h2>
+          <p><strong>Recommended: Install with APT or YUM/DNF.</strong> Choose the alternative for your distribution.</p>
+          <ol>
+            <li>
+              <p><strong>Debian/Ubuntu (APT)</strong></p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://miner7222.github.io/ltbox-repo/ltbox-repo.asc | sudo tee /etc/apt/keyrings/ltbox-repo.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/ltbox-repo.asc] https://miner7222.github.io/ltbox-repo stable main" | sudo tee /etc/apt/sources.list.d/ltbox.list >/dev/null
+sudo apt update
+sudo apt install ltbox</code></pre>
+              </div>
+              <p>Update LTBox later:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo apt update
+sudo apt upgrade ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p><strong>Fedora (YUM/DNF)</strong></p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo rpm --import https://miner7222.github.io/ltbox-repo/ltbox-repo.asc
+cat &lt;&lt;'EOF' | sudo tee /etc/yum.repos.d/ltbox.repo >/dev/null
+[ltbox]
+name=LTBox
+baseurl=https://miner7222.github.io/ltbox-repo/yum/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://miner7222.github.io/ltbox-repo/ltbox-repo.asc
+EOF
+sudo dnf install ltbox</code></pre>
+              </div>
+              <p>Update LTBox later:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>sudo dnf upgrade ltbox</code></pre>
+              </div>
+            </li>
+            <li><strong>Replug</strong> the device once after installing.</li>
+            <li>Open LTBox from the app menu, pick a task from the sidebar, and follow the wizard.</li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>Manual archive alternative (without a package manager)</strong></summary>
           <ol>
             <li>
               <p>Install the runtime dependencies (Debian/Ubuntu shown — adapt for your distro):</p>
@@ -165,21 +251,65 @@
               modes anytime in <strong>Settings → Qualcomm USB driver</strong>.
             </p>
           </div>
+          </details>
         </section>
 
         <section class="section">
           <p class="step-label">Quick start</p>
           <h2 id="macos">macOS — universal (Apple Silicon + Intel)</h2>
           <p>Requires macOS 11 (Big Sur) or later.</p>
+          <p>
+            <strong>Recommended: Install with Homebrew.</strong> The macOS build carries no code-signing certificate; the
+            app bundle is ad-hoc signed and not notarized, so Gatekeeper blocks it until the quarantine attribute is
+            cleared — the Homebrew install needs that step just as the manual one does. A third-party tap must also be
+            trusted once before Homebrew will load its cask.
+          </p>
+          <ol>
+            <li>
+              <p>Install LTBox:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>brew tap miner7222/tap
+brew trust miner7222/tap
+brew install --cask ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p>Update LTBox later:</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>brew upgrade --cask ltbox</code></pre>
+              </div>
+            </li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>Manual archive alternative (without a package manager)</strong></summary>
           <ol>
             <li>Download the <a href="https://github.com/miner7222/LTBox/releases/latest">latest release</a> macOS tarball (<code>LTBox-macos_universal-*.tar.gz</code>) and extract it (<code>tar -xzf LTBox-macos_universal-*.tar.gz</code>).</li>
             <li>(Optional) Move <strong><code>LTBox.app</code></strong> to <code>/Applications</code>.</li>
+          </ol>
+          </details>
+          <p><strong>Then, however you installed it:</strong></p>
+          <ol>
             <li>
               <p>The bundle is ad-hoc signed, so Gatekeeper blocks the first launch. Clear the quarantine once, either way:</p>
               <ul>
                 <li><strong>right-click <code>LTBox.app</code> → Open</strong>, then confirm in the dialog, <strong>or</strong></li>
-                <li>run <code>xattr -dr com.apple.quarantine /path/to/LTBox.app</code>.</li>
+                <li>run the command below (adjust the path if the app is not in <code>/Applications</code>).</li>
               </ul>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>Command</span>
+                  <button class="copy-button" type="button">Copy</button>
+                </div>
+                <pre><code>xattr -dr com.apple.quarantine /Applications/LTBox.app</code></pre>
+              </div>
             </li>
             <li>Open <strong><code>LTBox.app</code></strong>, pick a task from the sidebar, and follow the wizard.</li>
           </ol>

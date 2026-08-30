@@ -88,11 +88,39 @@
         <section class="section">
           <p class="step-label">빠른 시작</p>
           <h2 id="windows">Windows — <code>x86_64</code> / <code>arm64</code></h2>
+          <p><strong>권장: <a href="https://scoop.sh/">Scoop</a>으로 설치한다.</strong> Windows 빌드에는 코드 서명 인증서가 없다.</p>
+          <ol>
+            <li>
+              <p>LTBox를 설치한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>scoop bucket add ltbox https://github.com/miner7222/scoop-bucket
+scoop install ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p>나중에 LTBox를 업데이트한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>scoop update ltbox</code></pre>
+              </div>
+            </li>
+            <li>LTBox를 열고 사이드바에서 작업을 고른 뒤 마법사를 따라간다.</li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>수동 압축 파일 설치(패키지 관리자를 쓰지 않는 경우)</strong></summary>
           <ol>
             <li><a href="https://github.com/miner7222/LTBox/releases/latest">최신 릴리스</a>를 받아 zip을 푼다. 경로에 공백이나 특수 문자가 없어야 한다.</li>
             <li><strong><code>ltbox.exe</code></strong>를 더블 클릭한다.</li>
             <li>사이드바에서 작업을 고르고 마법사를 따라간다.</li>
           </ol>
+          </details>
           <div class="callout">
             <strong>퀄컴 USB 드라이버</strong>
             <p>
@@ -110,6 +138,64 @@
         <section class="section">
           <p class="step-label">빠른 시작</p>
           <h2 id="linux">Linux — <code>x86_64</code> / <code>aarch64</code></h2>
+          <p><strong>권장: APT 또는 YUM/DNF로 설치한다.</strong> 사용하는 배포판에 맞는 방법을 선택한다.</p>
+          <ol>
+            <li>
+              <p><strong>Debian/Ubuntu(APT)</strong></p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://miner7222.github.io/ltbox-repo/ltbox-repo.asc | sudo tee /etc/apt/keyrings/ltbox-repo.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/ltbox-repo.asc] https://miner7222.github.io/ltbox-repo stable main" | sudo tee /etc/apt/sources.list.d/ltbox.list >/dev/null
+sudo apt update
+sudo apt install ltbox</code></pre>
+              </div>
+              <p>나중에 LTBox를 업데이트한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>sudo apt update
+sudo apt upgrade ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p><strong>Fedora(YUM/DNF)</strong></p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>sudo rpm --import https://miner7222.github.io/ltbox-repo/ltbox-repo.asc
+cat &lt;&lt;'EOF' | sudo tee /etc/yum.repos.d/ltbox.repo >/dev/null
+[ltbox]
+name=LTBox
+baseurl=https://miner7222.github.io/ltbox-repo/yum/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://miner7222.github.io/ltbox-repo/ltbox-repo.asc
+EOF
+sudo dnf install ltbox</code></pre>
+              </div>
+              <p>나중에 LTBox를 업데이트한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>sudo dnf upgrade ltbox</code></pre>
+              </div>
+            </li>
+            <li>설치 후 기기를 한 번 뺐다가 <strong>다시 꽂는다</strong>.</li>
+            <li>앱 메뉴에서 LTBox를 열고 사이드바에서 작업을 고른 뒤 마법사를 따라간다.</li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>수동 압축 파일 설치(패키지 관리자를 쓰지 않는 경우)</strong></summary>
           <ol>
             <li>
               <p>런타임 의존성을 설치한다. 아래는 Debian/Ubuntu 기준이므로 배포판에 맞게 바꾼다.</p>
@@ -164,21 +250,64 @@
               <strong>설정 → 퀄컴 USB 드라이버</strong>에서 언제든 바꿀 수 있다.
             </p>
           </div>
+          </details>
         </section>
 
         <section class="section">
           <p class="step-label">빠른 시작</p>
           <h2 id="macos">macOS — 유니버설(Apple Silicon + Intel)</h2>
           <p>macOS 11(Big Sur) 이상이 필요하다.</p>
+          <p>
+            <strong>권장: Homebrew로 설치한다.</strong> macOS 빌드에는 코드 서명 인증서가 없고 앱 번들에는 ad-hoc 서명만
+            있으며 공증되지 않았다. 그래서 격리 속성을 해제하기 전까지 Gatekeeper가 실행을 막으며, 이 단계는 수동 설치와
+            마찬가지로 Homebrew 설치에서도 필요하다. 서드파티 tap은 한 번 신뢰해야 cask를 불러온다.
+          </p>
+          <ol>
+            <li>
+              <p>LTBox를 설치한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>brew tap miner7222/tap
+brew trust miner7222/tap
+brew install --cask ltbox</code></pre>
+              </div>
+            </li>
+            <li>
+              <p>나중에 LTBox를 업데이트한다.</p>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>brew upgrade --cask ltbox</code></pre>
+              </div>
+            </li>
+          </ol>
+          <details class="manual-install">
+            <summary><strong>수동 압축 파일 설치(패키지 관리자를 쓰지 않는 경우)</strong></summary>
           <ol>
             <li><a href="https://github.com/miner7222/LTBox/releases/latest">최신 릴리스</a>의 macOS tarball(<code>LTBox-macos_universal-*.tar.gz</code>)을 받아 압축을 푼다(<code>tar -xzf LTBox-macos_universal-*.tar.gz</code>).</li>
             <li>(선택) <strong><code>LTBox.app</code></strong>을 <code>/Applications</code>로 옮긴다.</li>
+          </ol>
+          </details>
+          <p><strong>설치 방법과 무관하게 이어서 진행한다.</strong></p>
+          <ol>
             <li>
               <p>번들이 ad-hoc 서명이라 Gatekeeper가 첫 실행을 막는다. 아래 중 한 방법으로 격리 속성을 한 번만 해제한다.</p>
               <ul>
                 <li><strong><code>LTBox.app</code>을 우클릭 → 열기</strong>를 누르고 대화 상자에서 확인하거나,</li>
-                <li><code>xattr -dr com.apple.quarantine /path/to/LTBox.app</code>을 실행한다.</li>
+                <li>아래 명령을 실행한다(앱이 <code>/Applications</code>에 없다면 경로를 바꾼다).</li>
               </ul>
+              <div class="command-card">
+                <div class="card-head">
+                  <span>명령어</span>
+                  <button class="copy-button" type="button">복사</button>
+                </div>
+                <pre><code>xattr -dr com.apple.quarantine /Applications/LTBox.app</code></pre>
+              </div>
             </li>
             <li><strong><code>LTBox.app</code></strong>을 열고 사이드바에서 작업을 고른 뒤 마법사를 따라간다.</li>
           </ol>

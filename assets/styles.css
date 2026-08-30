@@ -1137,6 +1137,35 @@ pre code {
   color: var(--marker);
 }
 
+/* Collapsed-by-default manual install steps in the LTBox quick starts. */
+.manual-install {
+  margin: 16px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--canvas-subtle);
+}
+
+.manual-install summary {
+  padding: 10px 12px;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.manual-install[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.manual-install > ol {
+  padding: 12px 12px 12px 32px;
+  margin: 0;
+}
+
+/* Steps that follow the collapsed box need room so they do not read as part
+   of it. */
+.manual-install + p {
+  margin-top: 24px;
+}
+
 .mobile-toc {
   display: none;
   margin: 0 0 20px;
