@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>LTBox Wiki</title>
   <meta name="description" content="LTBox flashes and modifies firmware on recent Lenovo Qualcomm tablets: region conversion, root without unlocking, rollback protection bypass, and EDL access.">
-  <meta name="document-updated" content="2026-08-21T17:28:28.845Z">
+  <meta name="document-updated" content="2026-11-27T15:25:59.685Z">
   <link rel="canonical" href="https://miner7222.github.io/ltbox/en/index.html">
   <link rel="alternate" hreflang="en" href="https://miner7222.github.io/ltbox/en/index.html">
   <link rel="alternate" hreflang="ko" href="https://miner7222.github.io/ltbox/ko/index.html">
@@ -389,7 +389,7 @@ brew install --cask ltbox</code></pre>
           </p>
           <p>
             On some 2026 hardware the above vulnerability is gone, but a new GBL exploit lets unsigned code run through
-            <code>efisp</code> — LTBox supports most features on the device below through that path.
+            <code>efisp</code> — LTBox supports most features on the devices below through that path.
           </p>
           <div class="table-wrap">
             <table class="wiki-table">
@@ -397,10 +397,15 @@ brew install --cask ltbox</code></pre>
                 <tr><th>Device</th><th>ZUXOS</th><th>ZUI</th></tr>
               </thead>
               <tbody>
-                <tr><td>Legion Tab Y700 5th Gen</td><td>Full support</td><td>Full support</td></tr>
+                <tr><td>Legion Tab Y700 5th Gen</td><td>Android 16 and earlier ¶</td><td>Android 16 and earlier ¶</td></tr>
+                <tr><td>Legion Tab Y700 Wuji</td><td><code>2.0.10.223</code> and earlier ¶</td><td>NONE</td></tr>
               </tbody>
             </table>
           </div>
+          <p class="footnote">
+            <strong>¶ Cutoff.</strong> These models received an OTA that swaps in an ABL patched so it no longer
+            loads <code>efisp</code>.
+          </p>
         </section>
 
         <section class="section">
